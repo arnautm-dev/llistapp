@@ -1,0 +1,99 @@
+<resources>
+    <string name="app_name">LlistApp</string>
+    <string name="default_web_client_id_placeholder">407917033985-ki54ba6sn8v8nkrpcvluf70r4m53pkmi.apps.googleusercontent.com</string>
+
+    <!-- Auth -->
+    <string name="login_title">La compra,\nben organitzada.</string>
+    <string name="login_subtitle">Totes les teves llistes de la compra compartides en un sol lloc.</string>
+    <string name="login_with_google">Inicia sessió amb Google</string>
+    <string name="login_error">Error en iniciar sessió. Torna-ho a intentar.</string>
+
+    <!-- Home -->
+    <string name="home_title">La compra,\nben organitzada.</string>
+    <string name="home_section_title">Les teves llistes</string>
+    <string name="home_new_list">Nova llista</string>
+    <string name="pending_items_fmt">%1$d articles pendents</string>
+    <string name="pending_items_one">1 article pendent</string>
+    <string name="cart_ratio_fmt">%1$d de %2$d a la cistella</string>
+    <string name="no_lists_title">Cap llista creada</string>
+    <string name="no_lists_subtitle">Crea la teva primera llista de la compra prement el botó +.</string>
+    <string name="nav_lists">Llistes</string>
+    <string name="nav_search">Cerca</string>
+    <string name="nav_account">El teu compte</string>
+
+    <!-- List Details -->
+    <string name="pending_status_fmt">%1$d pendents · %2$s</string>
+    <string name="items_completed_fmt">%1$d DE %2$d ARTICLES FETS</string>
+    <string name="add_item_placeholder">Afegeix un article...</string>
+    <string name="add_button">Afegir</string>
+    <string name="section_to_buy">PER COMPRAR  ·  %1$d</string>
+    <string name="section_in_cart">JA A LA CISTELLA  ·  %1$d</string>
+    <string name="swipe_hint_fmt">Llista %1$d de %2$d   ·   llisca</string>
+    <string name="empty_list_title">Encara no hi ha res</string>
+    <string name="empty_list_subtitle">Afegeix el primer producte i començaràs la llista.</string>
+    <string name="menu_edit_name">Editar el nom</string>
+    <string name="menu_change_color">Canviar el color</string>
+    <string name="menu_delete_list">Eliminar la llista</string>
+    <string name="menu_share">Compartir llista</string>
+    <string name="delete_list_dialog_title">Eliminar llista</string>
+    <string name="delete_list_dialog_msg">Vols eliminar la llista «%1$s»? Aquesta acció és permanent i afectarà tots els usuaris.</string>
+    <string name="edit_name_dialog_title">Editar nom de la llista</string>
+    <string name="change_color_dialog_title">Canviar color de la llista</string>
+    <string name="cancel">Cancel·lar</string>
+    <string name="confirm">Confirmar</string>
+    <string name="delete">Eliminar</string>
+    <string name="save">Desar</string>
+    <string name="share_list_header">Aquests són els productes de la llista «%1$s»:\n</string>
+
+    <!-- New List -->
+    <string name="new_list_title">Una llista nova</string>
+    <string name="new_list_subtitle">Posa-li un nom i tria un color per trobar-la ràpidament.</string>
+    <string name="list_name_label">NOM DE LA LLISTA</string>
+    <string name="list_name_placeholder">Ex. Aldi</string>
+    <string name="color_label">COLOR IDENTIFICADOR</string>
+    <string name="preview_label">AIXÍ ES VEURÀ</string>
+    <string name="preview_empty_text">Encara no hi ha articles</string>
+    <string name="create_list_button">Crear llista</string>
+    <string name="error_empty_name">El nom de la llista no pot estar buit.</string>
+
+    <!-- Search -->
+    <string name="search_title">Cerca absoluta</string>
+    <string name="search_placeholder">Cerca...</string>
+    <string name="search_results_title">COINCIDENTS</string>
+    <string name="search_no_results">No s\'ha trobat cap producte.</string>
+    <string name="search_initial_prompt">Escriu el nom d\'un article per cercar a totes les llistes.</string>
+    <string name="status_pending">Pendent</string>
+    <string name="status_in_cart">A la cistella</string>
+
+    <!-- Account -->
+    <string name="account_title">El teu compte</string>
+    <string name="section_preferences">PREFERÈNCIES</string>
+    <string name="pref_language">Idioma</string>
+    <string name="pref_notifications">Notificacions</string>
+    <string name="pref_theme">Tema</string>
+    <string name="section_data">DADES I SINCRONITZACIÓ</string>
+    <string name="export_data">Exportar còpia</string>
+    <string name="section_about">INFORMACIÓ ADDICIONAL</string>
+    <string name="app_version">Versió de l\'aplicació</string>
+    <string name="privacy_policy">Política de privacitat</string>
+    <string name="logout">Tancar sessió</string>
+    <string name="logout_dialog_title">Tancar sessió</string>
+    <string name="logout_dialog_msg">Estàs segur que vols tancar la sessió?</string>
+    <string name="lang_catalan">Català</string>
+    <string name="lang_spanish">Castellà</string>
+    <string name="lang_english">Anglès</string>
+    <string name="notifications_enabled">Activades</string>
+    <string name="notifications_disabled">Desactivades</string>
+    <string name="theme_light">Clar (Crema)</string>
+    <string name="theme_dark">Fosc</string>
+    <string name="theme_system">Sistema</string>
+    <string name="export_success">Dades exportades correctament.</string>
+    <string name="export_error">Error en exportar les dades.</string>
+
+    <!-- General & Errors -->
+    <string name="offline_warning">Sense connexió a Internet. Les operacions es sincronitzaran quan hi hagi xarxa.</string>
+    <string name="retry">Tornar a intentar</string>
+    <string name="error_generic">S\'ha produït un error.</string>
+    <string name="updated_just_now">actualitzada ara</string>
+    <string name="updated_mins_ago">actualitzada fa %1$d min</string>
+</resources>

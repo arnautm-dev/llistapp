@@ -1,0 +1,99 @@
+<resources>
+    <string name="app_name">LlistApp</string>
+    <string name="default_web_client_id_placeholder">407917033985-ki54ba6sn8v8nkrpcvluf70r4m53pkmi.apps.googleusercontent.com</string>
+
+    <!-- Auth -->
+    <string name="login_title">Shopping,\nwell organized.</string>
+    <string name="login_subtitle">All your shared shopping lists in one place.</string>
+    <string name="login_with_google">Sign in with Google</string>
+    <string name="login_error">Sign in failed. Please try again.</string>
+
+    <!-- Home -->
+    <string name="home_title">Shopping,\nwell organized.</string>
+    <string name="home_section_title">Your lists</string>
+    <string name="home_new_list">New list</string>
+    <string name="pending_items_fmt">%1$d pending items</string>
+    <string name="pending_items_one">1 pending item</string>
+    <string name="cart_ratio_fmt">%1$d of %2$d in cart</string>
+    <string name="no_lists_title">No lists created</string>
+    <string name="no_lists_subtitle">Create your first shopping list by tapping +.</string>
+    <string name="nav_lists">Lists</string>
+    <string name="nav_search">Search</string>
+    <string name="nav_account">Your account</string>
+
+    <!-- List Details -->
+    <string name="pending_status_fmt">%1$d pending · %2$s</string>
+    <string name="items_completed_fmt">%1$d OF %2$d ITEMS DONE</string>
+    <string name="add_item_placeholder">Add an item...</string>
+    <string name="add_button">Add</string>
+    <string name="section_to_buy">TO BUY  ·  %1$d</string>
+    <string name="section_in_cart">IN CART  ·  %1$d</string>
+    <string name="swipe_hint_fmt">List %1$d of %2$d   ·   swipe</string>
+    <string name="empty_list_title">Nothing here yet</string>
+    <string name="empty_list_subtitle">Add your first item to start the list.</string>
+    <string name="menu_edit_name">Edit name</string>
+    <string name="menu_change_color">Change color</string>
+    <string name="menu_delete_list">Delete list</string>
+    <string name="menu_share">Share list</string>
+    <string name="delete_list_dialog_title">Delete list</string>
+    <string name="delete_list_dialog_msg">Do you want to delete «%1$s»? This action is permanent and affects all users.</string>
+    <string name="edit_name_dialog_title">Edit list name</string>
+    <string name="change_color_dialog_title">Change list color</string>
+    <string name="cancel">Cancel</string>
+    <string name="confirm">Confirm</string>
+    <string name="delete">Delete</string>
+    <string name="save">Save</string>
+    <string name="share_list_header">Here are the items from «%1$s»:\n</string>
+
+    <!-- New List -->
+    <string name="new_list_title">A new list</string>
+    <string name="new_list_subtitle">Give it a name and pick a color to find it quickly.</string>
+    <string name="list_name_label">LIST NAME</string>
+    <string name="list_name_placeholder">E.g. Aldi</string>
+    <string name="color_label">IDENTIFIER COLOR</string>
+    <string name="preview_label">HOW IT WILL LOOK</string>
+    <string name="preview_empty_text">No items yet</string>
+    <string name="create_list_button">Create list</string>
+    <string name="error_empty_name">List name cannot be empty.</string>
+
+    <!-- Search -->
+    <string name="search_title">Global search</string>
+    <string name="search_placeholder">Search...</string>
+    <string name="search_results_title">MATCHES</string>
+    <string name="search_no_results">No items found.</string>
+    <string name="search_initial_prompt">Type an item name to search across all lists.</string>
+    <string name="status_pending">Pending</string>
+    <string name="status_in_cart">In cart</string>
+
+    <!-- Account -->
+    <string name="account_title">Your account</string>
+    <string name="section_preferences">PREFERENCES</string>
+    <string name="pref_language">Language</string>
+    <string name="pref_notifications">Notifications</string>
+    <string name="pref_theme">Theme</string>
+    <string name="section_data">DATA &amp; SYNC</string>
+    <string name="export_data">Export copy</string>
+    <string name="section_about">ADDITIONAL INFORMATION</string>
+    <string name="app_version">App version</string>
+    <string name="privacy_policy">Privacy policy</string>
+    <string name="logout">Sign out</string>
+    <string name="logout_dialog_title">Sign out</string>
+    <string name="logout_dialog_msg">Are you sure you want to sign out?</string>
+    <string name="lang_catalan">Catalan</string>
+    <string name="lang_spanish">Spanish</string>
+    <string name="lang_english">English</string>
+    <string name="notifications_enabled">Enabled</string>
+    <string name="notifications_disabled">Disabled</string>
+    <string name="theme_light">Light (Cream)</string>
+    <string name="theme_dark">Dark</string>
+    <string name="theme_system">System</string>
+    <string name="export_success">Data exported successfully.</string>
+    <string name="export_error">Error exporting data.</string>
+
+    <!-- General & Errors -->
+    <string name="offline_warning">No Internet connection. Operations will sync when online.</string>
+    <string name="retry">Retry</string>
+    <string name="error_generic">An error occurred.</string>
+    <string name="updated_just_now">updated just now</string>
+    <string name="updated_mins_ago">updated %1$d min ago</string>
+</resources>

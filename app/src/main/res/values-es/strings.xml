@@ -1,0 +1,99 @@
+<resources>
+    <string name="app_name">LlistApp</string>
+    <string name="default_web_client_id_placeholder">407917033985-ki54ba6sn8v8nkrpcvluf70r4m53pkmi.apps.googleusercontent.com</string>
+
+    <!-- Auth -->
+    <string name="login_title">La compra,\nbien organizada.</string>
+    <string name="login_subtitle">Todas tus listas de la compra compartidas en un solo lugar.</string>
+    <string name="login_with_google">Iniciar sesión con Google</string>
+    <string name="login_error">Error al iniciar sesión. Inténtalo de nuevo.</string>
+
+    <!-- Home -->
+    <string name="home_title">La compra,\nbien organizada.</string>
+    <string name="home_section_title">Tus listas</string>
+    <string name="home_new_list">Nueva lista</string>
+    <string name="pending_items_fmt">%1$d artículos pendientes</string>
+    <string name="pending_items_one">1 artículo pendiente</string>
+    <string name="cart_ratio_fmt">%1$d de %2$d en la cesta</string>
+    <string name="no_lists_title">Ninguna lista creada</string>
+    <string name="no_lists_subtitle">Crea tu primera lista de la compra pulsando el botón +.</string>
+    <string name="nav_lists">Listas</string>
+    <string name="nav_search">Buscar</string>
+    <string name="nav_account">Tu cuenta</string>
+
+    <!-- List Details -->
+    <string name="pending_status_fmt">%1$d pendientes · %2$s</string>
+    <string name="items_completed_fmt">%1$d DE %2$d ARTÍCULOS LISTOS</string>
+    <string name="add_item_placeholder">Añade un artículo...</string>
+    <string name="add_button">Añadir</string>
+    <string name="section_to_buy">POR COMPRAR  ·  %1$d</string>
+    <string name="section_in_cart">YA EN LA CESTA  ·  %1$d</string>
+    <string name="swipe_hint_fmt">Lista %1$d de %2$d   ·   desliza</string>
+    <string name="empty_list_title">Aún no hay nada</string>
+    <string name="empty_list_subtitle">Añade el primer producto y empezarás la lista.</string>
+    <string name="menu_edit_name">Editar nombre</string>
+    <string name="menu_change_color">Cambiar color</string>
+    <string name="menu_delete_list">Eliminar lista</string>
+    <string name="menu_share">Compartir lista</string>
+    <string name="delete_list_dialog_title">Eliminar lista</string>
+    <string name="delete_list_dialog_msg">¿Quieres eliminar la lista «%1$s»? Esta acción es permanente y afectará a todos los usuarios.</string>
+    <string name="edit_name_dialog_title">Editar nombre de la lista</string>
+    <string name="change_color_dialog_title">Cambiar color de la lista</string>
+    <string name="cancel">Cancelar</string>
+    <string name="confirm">Confirmar</string>
+    <string name="delete">Eliminar</string>
+    <string name="save">Guardar</string>
+    <string name="share_list_header">Estos son los productos de la lista «%1$s»:\n</string>
+
+    <!-- New List -->
+    <string name="new_list_title">Una nueva lista</string>
+    <string name="new_list_subtitle">Ponle un nombre y elige un color para encontrarla rápidamente.</string>
+    <string name="list_name_label">NOMBRE DE LA LISTA</string>
+    <string name="list_name_placeholder">Ej. Aldi</string>
+    <string name="color_label">COLOR IDENTIFICADOR</string>
+    <string name="preview_label">ASÍ SE VERÁ</string>
+    <string name="preview_empty_text">Aún no hay artículos</string>
+    <string name="create_list_button">Crear lista</string>
+    <string name="error_empty_name">El nombre de la lista no puede estar vacío.</string>
+
+    <!-- Search -->
+    <string name="search_title">Búsqueda absoluta</string>
+    <string name="search_placeholder">Buscar...</string>
+    <string name="search_results_title">COINCIDENTES</string>
+    <string name="search_no_results">No se ha encontrado ningún producto.</string>
+    <string name="search_initial_prompt">Escribe el nombre de un artículo para buscar en todas las listas.</string>
+    <string name="status_pending">Pendiente</string>
+    <string name="status_in_cart">En la cesta</string>
+
+    <!-- Account -->
+    <string name="account_title">Tu cuenta</string>
+    <string name="section_preferences">PREFERENCIAS</string>
+    <string name="pref_language">Idioma</string>
+    <string name="pref_notifications">Notificaciones</string>
+    <string name="pref_theme">Tema</string>
+    <string name="section_data">DATOS Y SINCRONIZACIÓN</string>
+    <string name="export_data">Exportar copia</string>
+    <string name="section_about">INFORMACIÓN ADICIONAL</string>
+    <string name="app_version">Versión de la aplicación</string>
+    <string name="privacy_policy">Política de privacidad</string>
+    <string name="logout">Cerrar sesión</string>
+    <string name="logout_dialog_title">Cerrar sesión</string>
+    <string name="logout_dialog_msg">¿Estás seguro de que quieres cerrar la sesión?</string>
+    <string name="lang_catalan">Catalán</string>
+    <string name="lang_spanish">Castellano</string>
+    <string name="lang_english">Inglés</string>
+    <string name="notifications_enabled">Activadas</string>
+    <string name="notifications_disabled">Desactivadas</string>
+    <string name="theme_light">Claro (Crema)</string>
+    <string name="theme_dark">Oscuro</string>
+    <string name="theme_system">Sistema</string>
+    <string name="export_success">Datos exportados correctamente.</string>
+    <string name="export_error">Error al exportar los datos.</string>
+
+    <!-- General & Errors -->
+    <string name="offline_warning">Sin conexión a Internet. Las operaciones se sincronizarán cuando haya red.</string>
+    <string name="retry">Reintentar</string>
+    <string name="error_generic">Ha ocurrido un error.</string>
+    <string name="updated_just_now">actualizada ahora</string>
+    <string name="updated_mins_ago">actualizada hace %1$d min</string>
+</resources>

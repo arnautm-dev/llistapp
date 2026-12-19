@@ -1,0 +1,47 @@
+{
+  "project_info": {
+    "project_number": "407917033985",
+    "project_id": "llistapp",
+    "storage_bucket": "llistapp.firebasestorage.app"
+  },
+  "client": [
+    {
+      "client_info": {
+        "mobilesdk_app_id": "1:407917033985:android:147abb12ba59c1b9d55e00",
+        "android_client_info": {
+          "package_name": "com.arnautmdev.llistapp"
+        }
+      },
+      "oauth_client": [
+        {
+          "client_id": "407917033985-28132grij582mj4nrnuh9mpn5lvbbhmh.apps.googleusercontent.com",
+          "client_type": 1,
+          "android_info": {
+            "package_name": "com.arnautmdev.llistapp",
+            "certificate_hash": "81bdefe23ec6c97bc2361d6f021893ba1ef8e88c"
+          }
+        },
+        {
+          "client_id": "407917033985-ki54ba6sn8v8nkrpcvluf70r4m53pkmi.apps.googleusercontent.com",
+          "client_type": 3
+        }
+      ],
+      "api_key": [
+        {
+          "current_key": "AIzaSyBEt6u0RXHHabsgzPy4Bx3AZ_7raUOMoWc"
+        }
+      ],
+      "services": {
+        "appinvite_service": {
+          "other_platform_oauth_client": [
+            {
+              "client_id": "407917033985-ki54ba6sn8v8nkrpcvluf70r4m53pkmi.apps.googleusercontent.com",
+              "client_type": 3
+            }
+          ]
+        }
+      }
+    }
+  ],
+  "configuration_version": "1"
+}
