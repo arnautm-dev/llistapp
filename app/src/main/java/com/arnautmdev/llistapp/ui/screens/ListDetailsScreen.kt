@@ -12,8 +12,10 @@ import androidx.compose.foundation.layout.Spacer
 import androidx.compose.foundation.layout.fillMaxSize
 import androidx.compose.foundation.layout.fillMaxWidth
 import androidx.compose.foundation.layout.height
+import androidx.compose.foundation.layout.navigationBarsPadding
 import androidx.compose.foundation.layout.padding
 import androidx.compose.foundation.layout.size
+import androidx.compose.foundation.layout.statusBarsPadding
 import androidx.compose.foundation.layout.width
 import androidx.compose.foundation.lazy.LazyColumn
 import androidx.compose.foundation.lazy.items
@@ -39,6 +41,7 @@ import androidx.compose.material3.IconButton
 import androidx.compose.material3.LinearProgressIndicator
 import androidx.compose.material3.MaterialTheme
 import androidx.compose.material3.OutlinedTextField
+import androidx.compose.material3.OutlinedTextFieldDefaults
 import androidx.compose.material3.Scaffold
 import androidx.compose.material3.Text
 import androidx.compose.material3.TextButton
@@ -151,6 +154,7 @@ fun ListDetailsContent(
                 modifier = Modifier
                     .fillMaxWidth()
                     .background(MaterialTheme.colorScheme.background)
+                    .statusBarsPadding()
                     .padding(horizontal = 12.dp, vertical = 8.dp)
             ) {
                 Row(
@@ -236,7 +240,9 @@ fun ListDetailsContent(
                                         putExtra(Intent.EXTRA_TEXT, shareText)
                                         type = "text/plain"
                                     }
-                                    val shareIntent = Intent.createChooser(sendIntent, null)
+                                    val shareIntent = Intent.createChooser(sendIntent, null).apply {
+                                        addFlags(Intent.FLAG_ACTIVITY_NEW_TASK)
+                                    }
                                     context.startActivity(shareIntent)
                                 }
                             )
@@ -262,6 +268,7 @@ fun ListDetailsContent(
                 modifier = Modifier
                     .fillMaxWidth()
                     .background(MaterialTheme.colorScheme.background)
+                    .navigationBarsPadding()
                     .padding(vertical = 12.dp),
                 contentAlignment = Alignment.Center
             ) {
@@ -311,7 +318,7 @@ fun ListDetailsContent(
                             .fillMaxWidth()
                             .height(6.dp)
                             .clip(RoundedCornerShape(3.dp)),
-                        color = MaterialTheme.colorScheme.secondary,
+                        color = listColor,
                         trackColor = MaterialTheme.colorScheme.surfaceVariant
                     )
                 }
@@ -330,7 +337,11 @@ fun ListDetailsContent(
                     placeholder = { Text(stringResource(R.string.add_item_placeholder)) },
                     singleLine = true,
                     modifier = Modifier.weight(1f),
-                    shape = RoundedCornerShape(16.dp)
+                    shape = RoundedCornerShape(16.dp),
+                    colors = OutlinedTextFieldDefaults.colors(
+                        focusedBorderColor = listColor,
+                        cursorColor = listColor
+                    )
                 )
 
                 Spacer(modifier = Modifier.width(8.dp))
@@ -391,12 +402,12 @@ fun ListDetailsContent(
                     modifier = Modifier
                         .size(56.dp)
                         .clip(RoundedCornerShape(16.dp))
-                        .background(MaterialTheme.colorScheme.primary)
+                        .background(listColor)
                 ) {
                     Icon(
                         Icons.Default.Add,
                         contentDescription = "Add",
-                        tint = MaterialTheme.colorScheme.onPrimary
+                        tint = Color.White
                     )
                 }
             }
@@ -449,6 +460,7 @@ fun ListDetailsContent(
                         ) { item ->
                             PendingItemRow(
                                 item = item,
+                                listColor = listColor,
                                 onCheck = { listViewModel.markItemAsInCart(shoppingList.id, item.id) },
                                 onDelete = { listViewModel.deleteItem(shoppingList.id, item.id) }
                             )
@@ -476,6 +488,7 @@ fun ListDetailsContent(
                         ) { item ->
                             InCartItemRow(
                                 item = item,
+                                listColor = listColor,
                                 onUncheck = { listViewModel.reopenItem(shoppingList.id, item.id) },
                                 onDelete = { listViewModel.deleteItem(shoppingList.id, item.id) }
                             )
@@ -612,6 +625,7 @@ fun ListDetailsContent(
 @Composable
 fun PendingItemRow(
     item: ListItem,
+    listColor: Color,
     onCheck: () -> Unit,
     onDelete: () -> Unit
 ) {
@@ -623,14 +637,18 @@ fun PendingItemRow(
             .padding(horizontal = 16.dp, vertical = 12.dp),
         verticalAlignment = Alignment.CenterVertically
     ) {
-        IconButton(
-            onClick = onCheck,
-            modifier = Modifier.size(28.dp)
+        Box(
+            modifier = Modifier
+                .size(28.dp)
+                .clip(CircleShape)
+                .clickable(onClick = onCheck),
+            contentAlignment = Alignment.Center
         ) {
             Icon(
                 imageVector = Icons.Outlined.Circle,
                 contentDescription = "Check",
-                tint = MaterialTheme.colorScheme.onSurfaceVariant
+                tint = listColor,
+                modifier = Modifier.size(24.dp)
             )
         }
 
@@ -678,6 +696,7 @@ fun PendingItemRow(
 @Composable
 fun InCartItemRow(
     item: ListItem,
+    listColor: Color,
     onUncheck: () -> Unit,
     onDelete: () -> Unit
 ) {
@@ -689,18 +708,19 @@ fun InCartItemRow(
             .padding(horizontal = 16.dp, vertical = 12.dp),
         verticalAlignment = Alignment.CenterVertically
     ) {
-        IconButton(
-            onClick = onUncheck,
+        Box(
             modifier = Modifier
-                .size(28.dp)
+                .size(24.dp)
                 .clip(CircleShape)
-                .background(MaterialTheme.colorScheme.secondary)
+                .background(listColor)
+                .clickable(onClick = onUncheck),
+            contentAlignment = Alignment.Center
         ) {
             Icon(
                 imageVector = Icons.Default.Check,
                 contentDescription = "Uncheck",
-                tint = MaterialTheme.colorScheme.onSecondary,
-                modifier = Modifier.size(18.dp)
+                tint = Color.White,
+                modifier = Modifier.size(16.dp)
             )
         }
 

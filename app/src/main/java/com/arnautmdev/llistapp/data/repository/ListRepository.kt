@@ -79,10 +79,20 @@ class ListRepository(
 
     suspend fun createList(name: String, color: String, createdBy: String): Result<String> {
         return try {
-            if (name.isBlank()) return Result.failure(IllegalArgumentException("Name cannot be empty"))
+            val trimmedName = name.trim()
+            if (trimmedName.isBlank()) return Result.failure(IllegalArgumentException("Name cannot be empty"))
+
+            val existing = listsCollection.get().await()
+            val duplicate = existing.documents.any {
+                (it.getString("name") ?: "").trim().equals(trimmedName, ignoreCase = true)
+            }
+            if (duplicate) {
+                return Result.failure(IllegalStateException("A list with this name already exists"))
+            }
+
             val docRef = listsCollection.document()
             val data = hashMapOf(
-                "name" to name.trim(),
+                "name" to trimmedName,
                 "color" to color,
                 "createdBy" to createdBy,
                 "createdAt" to FieldValue.serverTimestamp()
@@ -131,11 +141,30 @@ class ListRepository(
 
     suspend fun addItem(listId: String, name: String, quantity: Int, createdBy: String): Result<String> {
         return try {
-            if (name.isBlank()) return Result.failure(IllegalArgumentException("Item name cannot be empty"))
+            val trimmed = name.trim()
+            if (trimmed.isBlank()) return Result.failure(IllegalArgumentException("Item name cannot be empty"))
+            val normalizedName = trimmed.replaceFirstChar { it.lowercase() }
             val qty = if (quantity < 1) 1 else quantity
-            val itemRef = listsCollection.document(listId).collection("items").document()
+
+            val itemsCollection = listsCollection.document(listId).collection("items")
+            val existingSnapshot = itemsCollection
+                .whereEqualTo("status", ListItem.STATUS_PENDING)
+                .get()
+                .await()
+
+            val duplicateDoc = existingSnapshot.documents.firstOrNull {
+                (it.getString("name") ?: "").trim().equals(normalizedName, ignoreCase = true)
+            }
+
+            if (duplicateDoc != null) {
+                val currentQty = duplicateDoc.getLong("quantity")?.toInt() ?: 1
+                duplicateDoc.reference.update("quantity", currentQty + qty).await()
+                return Result.success(duplicateDoc.id)
+            }
+
+            val itemRef = itemsCollection.document()
             val data = hashMapOf(
-                "name" to name.trim(),
+                "name" to normalizedName,
                 "quantity" to qty,
                 "status" to ListItem.STATUS_PENDING,
                 "createdBy" to createdBy,

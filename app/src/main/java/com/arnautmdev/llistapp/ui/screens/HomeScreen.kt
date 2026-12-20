@@ -14,36 +14,40 @@ import androidx.compose.foundation.layout.height
 import androidx.compose.foundation.layout.padding
 import androidx.compose.foundation.layout.size
 import androidx.compose.foundation.layout.width
+import androidx.compose.foundation.gestures.detectDragGesturesAfterLongPress
 import androidx.compose.foundation.lazy.LazyColumn
 import androidx.compose.foundation.lazy.itemsIndexed
+import androidx.compose.foundation.lazy.rememberLazyListState
 import androidx.compose.foundation.shape.CircleShape
 import androidx.compose.foundation.shape.RoundedCornerShape
 import androidx.compose.material.icons.Icons
 import androidx.compose.material.icons.filled.Add
 import androidx.compose.material.icons.filled.ArrowOutward
-import androidx.compose.material.icons.filled.KeyboardArrowDown
-import androidx.compose.material.icons.filled.KeyboardArrowUp
 import androidx.compose.material.icons.filled.ShoppingBag
 import androidx.compose.material3.Card
 import androidx.compose.material3.CardDefaults
 import androidx.compose.material3.FloatingActionButton
 import androidx.compose.material3.Icon
-import androidx.compose.material3.IconButton
 import androidx.compose.material3.MaterialTheme
 import androidx.compose.material3.Scaffold
 import androidx.compose.material3.Text
 import androidx.compose.runtime.Composable
 import androidx.compose.runtime.collectAsState
 import androidx.compose.runtime.getValue
+import androidx.compose.runtime.mutableFloatStateOf
+import androidx.compose.runtime.mutableStateOf
 import androidx.compose.runtime.remember
+import androidx.compose.runtime.setValue
 import androidx.compose.ui.Alignment
 import androidx.compose.ui.Modifier
 import androidx.compose.ui.draw.clip
-import androidx.compose.ui.draw.shadow
+import androidx.compose.ui.graphics.graphicsLayer
+import androidx.compose.ui.input.pointer.pointerInput
 import androidx.compose.ui.res.stringResource
 import androidx.compose.ui.text.font.FontWeight
 import androidx.compose.ui.unit.dp
 import androidx.compose.ui.unit.sp
+import androidx.compose.ui.zIndex
 import com.arnautmdev.llistapp.R
 import com.arnautmdev.llistapp.data.model.ShoppingList
 import com.arnautmdev.llistapp.ui.components.AppBottomNavBar
@@ -161,7 +165,12 @@ fun HomeScreen(
                     }
                 }
             } else {
+                var draggedItemId by remember { mutableStateOf<String?>(null) }
+                var dragOffsetY by remember { mutableFloatStateOf(0f) }
+                val lazyListState = rememberLazyListState()
+
                 LazyColumn(
+                    state = lazyListState,
                     verticalArrangement = Arrangement.spacedBy(12.dp),
                     modifier = Modifier.weight(1f)
                 ) {
@@ -169,27 +178,68 @@ fun HomeScreen(
                         items = lists,
                         key = { _, item -> item.id }
                     ) { index, item ->
+                        val isDragging = draggedItemId == item.id
+                        val elevation by animateDpAsState(
+                            targetValue = if (isDragging) 10.dp else 2.dp,
+                            label = "dragElevation"
+                        )
+
                         ListCardItem(
                             shoppingList = item,
-                            onClick = { onOpenList(item.id) },
-                            onMoveUp = if (index > 0) {
-                                {
-                                    val mutable = lists.toMutableList()
-                                    val temp = mutable[index]
-                                    mutable[index] = mutable[index - 1]
-                                    mutable[index - 1] = temp
-                                    listViewModel.reorderLists(mutable)
+                            elevation = elevation,
+                            modifier = Modifier
+                                .zIndex(if (isDragging) 1f else 0f)
+                                .graphicsLayer {
+                                    translationY = if (isDragging) dragOffsetY else 0f
                                 }
-                            } else null,
-                            onMoveDown = if (index < lists.size - 1) {
-                                {
-                                    val mutable = lists.toMutableList()
-                                    val temp = mutable[index]
-                                    mutable[index] = mutable[index + 1]
-                                    mutable[index + 1] = temp
-                                    listViewModel.reorderLists(mutable)
-                                }
-                            } else null
+                                .pointerInput(lists.size, item.id) {
+                                    detectDragGesturesAfterLongPress(
+                                        onDragStart = {
+                                            draggedItemId = item.id
+                                            dragOffsetY = 0f
+                                        },
+                                        onDrag = { change, dragAmount ->
+                                            change.consume()
+                                            dragOffsetY += dragAmount.y
+
+                                            val currentIdx = lists.indexOfFirst { it.id == draggedItemId }
+                                            if (currentIdx == -1) return@detectDragGesturesAfterLongPress
+
+                                            val itemInfo = lazyListState.layoutInfo.visibleItemsInfo
+                                                .firstOrNull { it.key == draggedItemId } ?: return@detectDragGesturesAfterLongPress
+
+                                            val itemCenter = itemInfo.offset + dragOffsetY + itemInfo.size / 2f
+
+                                            val targetInfo = lazyListState.layoutInfo.visibleItemsInfo
+                                                .firstOrNull {
+                                                    it.key != draggedItemId &&
+                                                        it.index in lists.indices &&
+                                                        itemCenter >= it.offset &&
+                                                        itemCenter <= it.offset + it.size
+                                                }
+
+                                            if (targetInfo != null) {
+                                                val targetIdx = targetInfo.index
+                                                if (targetIdx != currentIdx) {
+                                                    val mutable = lists.toMutableList()
+                                                    val moved = mutable.removeAt(currentIdx)
+                                                    mutable.add(targetIdx, moved)
+                                                    dragOffsetY -= (targetInfo.offset - itemInfo.offset)
+                                                    listViewModel.reorderLists(mutable)
+                                                }
+                                            }
+                                        },
+                                        onDragEnd = {
+                                            draggedItemId = null
+                                            dragOffsetY = 0f
+                                        },
+                                        onDragCancel = {
+                                            draggedItemId = null
+                                            dragOffsetY = 0f
+                                        }
+                                    )
+                                },
+                            onClick = { onOpenList(item.id) }
                         )
                     }
 
@@ -206,15 +256,15 @@ fun HomeScreen(
 fun ListCardItem(
     shoppingList: ShoppingList,
     onClick: () -> Unit,
-    onMoveUp: (() -> Unit)?,
-    onMoveDown: (() -> Unit)?
+    modifier: Modifier = Modifier,
+    elevation: androidx.compose.ui.unit.Dp = 2.dp
 ) {
     val listColor = remember(shoppingList.color) {
         parseHexColor(shoppingList.color)
     }
 
     Card(
-        modifier = Modifier
+        modifier = modifier
             .fillMaxWidth()
             .clip(RoundedCornerShape(20.dp))
             .clickable(onClick = onClick),
@@ -222,7 +272,7 @@ fun ListCardItem(
         colors = CardDefaults.cardColors(
             containerColor = MaterialTheme.colorScheme.surface
         ),
-        elevation = CardDefaults.cardElevation(defaultElevation = 2.dp)
+        elevation = CardDefaults.cardElevation(defaultElevation = elevation)
     ) {
         Row(
             modifier = Modifier
@@ -277,36 +327,6 @@ fun ListCardItem(
                     color = MaterialTheme.colorScheme.onSurfaceVariant.copy(alpha = 0.8f)
                 )
             }
-
-            // Move Up/Down reorder controls
-            Column(horizontalAlignment = Alignment.CenterHorizontally) {
-                if (onMoveUp != null) {
-                    IconButton(
-                        onClick = onMoveUp,
-                        modifier = Modifier.size(24.dp)
-                    ) {
-                        Icon(
-                            Icons.Default.KeyboardArrowUp,
-                            contentDescription = "Move Up",
-                            tint = MaterialTheme.colorScheme.onSurfaceVariant
-                        )
-                    }
-                }
-                if (onMoveDown != null) {
-                    IconButton(
-                        onClick = onMoveDown,
-                        modifier = Modifier.size(24.dp)
-                    ) {
-                        Icon(
-                            Icons.Default.KeyboardArrowDown,
-                            contentDescription = "Move Down",
-                            tint = MaterialTheme.colorScheme.onSurfaceVariant
-                        )
-                    }
-                }
-            }
-
-            Spacer(modifier = Modifier.width(8.dp))
 
             Icon(
                 imageVector = Icons.Default.ArrowOutward,

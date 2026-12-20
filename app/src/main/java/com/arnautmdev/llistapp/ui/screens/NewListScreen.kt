@@ -13,6 +13,8 @@ import androidx.compose.foundation.layout.fillMaxWidth
 import androidx.compose.foundation.layout.height
 import androidx.compose.foundation.layout.padding
 import androidx.compose.foundation.layout.size
+import androidx.compose.foundation.layout.statusBarsPadding
+import androidx.compose.foundation.layout.navigationBarsPadding
 import androidx.compose.foundation.layout.width
 import androidx.compose.foundation.shape.CircleShape
 import androidx.compose.foundation.shape.RoundedCornerShape
@@ -31,6 +33,8 @@ import androidx.compose.material3.OutlinedTextField
 import androidx.compose.material3.Scaffold
 import androidx.compose.material3.Text
 import androidx.compose.runtime.Composable
+import androidx.compose.runtime.LaunchedEffect
+import androidx.compose.runtime.collectAsState
 import androidx.compose.runtime.getValue
 import androidx.compose.runtime.mutableStateOf
 import androidx.compose.runtime.remember
@@ -58,8 +62,19 @@ fun NewListScreen(
     var nameInput by remember { mutableStateOf("") }
     var selectedColorKey by remember { mutableStateOf("teal") }
     var errorMessage by remember { mutableStateOf<String?>(null) }
+    var isCreating by remember { mutableStateOf(false) }
 
+    val existingLists by listViewModel.lists.collectAsState()
+    val vmError by listViewModel.error.collectAsState()
     val listColor = remember(selectedColorKey) { parseHexColor(selectedColorKey) }
+
+    LaunchedEffect(vmError) {
+        if (vmError != null) {
+            isCreating = false
+            errorMessage = vmError
+            listViewModel.clearError()
+        }
+    }
 
     Scaffold(
         topBar = {
@@ -67,6 +82,7 @@ fun NewListScreen(
                 modifier = Modifier
                     .fillMaxWidth()
                     .background(MaterialTheme.colorScheme.background)
+                    .statusBarsPadding()
                     .padding(horizontal = 12.dp, vertical = 8.dp),
                 verticalAlignment = Alignment.CenterVertically
             ) {
@@ -258,19 +274,35 @@ fun NewListScreen(
 
             Button(
                 onClick = {
-                    if (nameInput.isBlank()) {
-                        errorMessage = "El nom de la llista no pot estar buit."
-                    } else {
-                        listViewModel.createList(
-                            name = nameInput,
-                            color = selectedColorKey,
-                            createdBy = currentUserId,
-                            onCreated = onListCreated
-                        )
+                    val trimmed = nameInput.trim()
+                    val isDuplicate = existingLists.any {
+                        it.name.trim().equals(trimmed, ignoreCase = true)
+                    }
+                    when {
+                        trimmed.isBlank() -> {
+                            errorMessage = "El nom de la llista no pot estar buit."
+                        }
+                        isDuplicate -> {
+                            errorMessage = "Ja existeix una llista amb aquest nom."
+                        }
+                        else -> {
+                            isCreating = true
+                            listViewModel.createList(
+                                name = trimmed,
+                                color = selectedColorKey,
+                                createdBy = currentUserId,
+                                onCreated = { newId ->
+                                    isCreating = false
+                                    onListCreated(newId)
+                                }
+                            )
+                        }
                     }
                 },
+                enabled = !isCreating,
                 modifier = Modifier
                     .fillMaxWidth()
+                    .navigationBarsPadding()
                     .height(56.dp),
                 shape = RoundedCornerShape(16.dp),
                 colors = ButtonDefaults.buttonColors(

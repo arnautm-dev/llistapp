@@ -17,8 +17,11 @@ import androidx.compose.foundation.lazy.LazyColumn
 import androidx.compose.foundation.lazy.items
 import androidx.compose.foundation.shape.RoundedCornerShape
 import androidx.compose.material.icons.Icons
+import androidx.compose.foundation.shape.CircleShape
 import androidx.compose.material.icons.filled.ArrowOutward
+import androidx.compose.material.icons.filled.Check
 import androidx.compose.material.icons.filled.Search
+import androidx.compose.material.icons.outlined.Circle
 import androidx.compose.material3.CircularProgressIndicator
 import androidx.compose.material3.Icon
 import androidx.compose.material3.MaterialTheme
@@ -34,6 +37,7 @@ import androidx.compose.ui.Modifier
 import androidx.compose.ui.draw.clip
 import androidx.compose.ui.res.stringResource
 import androidx.compose.ui.text.font.FontWeight
+import androidx.compose.ui.text.style.TextDecoration
 import androidx.compose.ui.unit.dp
 import androidx.compose.ui.unit.sp
 import com.arnautmdev.llistapp.R
@@ -131,28 +135,64 @@ fun SearchScreen(
                     )
                 }
             } else {
-                Text(
-                    text = stringResource(R.string.search_results_title),
-                    style = MaterialTheme.typography.labelMedium.copy(
-                        fontWeight = FontWeight.Bold,
-                        letterSpacing = 1.2.sp
-                    ),
-                    color = MaterialTheme.colorScheme.onSurfaceVariant,
-                    modifier = Modifier.padding(bottom = 8.dp)
-                )
+                val pendingResults = remember(searchResults) {
+                    searchResults.filter { it.item.status == ListItem.STATUS_PENDING }
+                }
+                val inCartResults = remember(searchResults) {
+                    searchResults.filter { it.item.status == ListItem.STATUS_IN_CART }
+                }
 
                 LazyColumn(
                     modifier = Modifier.weight(1f),
                     verticalArrangement = Arrangement.spacedBy(10.dp)
                 ) {
-                    items(
-                        items = searchResults,
-                        key = { "${it.listId}_${it.item.id}" }
-                    ) { result ->
-                        SearchResultRow(
-                            searchResult = result,
-                            onClick = { onOpenList(result.listId) }
-                        )
+                    if (pendingResults.isNotEmpty()) {
+                        item {
+                            Text(
+                                text = stringResource(R.string.section_to_buy, pendingResults.size),
+                                style = MaterialTheme.typography.labelMedium.copy(
+                                    fontWeight = FontWeight.Bold,
+                                    letterSpacing = 1.2.sp
+                                ),
+                                color = MaterialTheme.colorScheme.onSurfaceVariant,
+                                modifier = Modifier.padding(top = 4.dp, bottom = 4.dp)
+                            )
+                        }
+                        items(
+                            items = pendingResults,
+                            key = { "pending_${it.listId}_${it.item.id}" }
+                        ) { result ->
+                            SearchResultRow(
+                                searchResult = result,
+                                onClick = { onOpenList(result.listId) },
+                                onToggleCart = { listViewModel.markItemAsInCart(result.listId, result.item.id) }
+                            )
+                        }
+                    }
+
+                    if (inCartResults.isNotEmpty()) {
+                        item {
+                            Spacer(modifier = Modifier.height(8.dp))
+                            Text(
+                                text = stringResource(R.string.section_in_cart, inCartResults.size),
+                                style = MaterialTheme.typography.labelMedium.copy(
+                                    fontWeight = FontWeight.Bold,
+                                    letterSpacing = 1.2.sp
+                                ),
+                                color = MaterialTheme.colorScheme.onSurfaceVariant,
+                                modifier = Modifier.padding(top = 4.dp, bottom = 4.dp)
+                            )
+                        }
+                        items(
+                            items = inCartResults,
+                            key = { "incart_${it.listId}_${it.item.id}" }
+                        ) { result ->
+                            SearchResultRow(
+                                searchResult = result,
+                                onClick = { onOpenList(result.listId) },
+                                onToggleCart = { listViewModel.reopenItem(result.listId, result.item.id) }
+                            )
+                        }
                     }
 
                     item { Spacer(modifier = Modifier.height(20.dp)) }
@@ -165,7 +205,8 @@ fun SearchScreen(
 @Composable
 fun SearchResultRow(
     searchResult: SearchResult,
-    onClick: () -> Unit
+    onClick: () -> Unit,
+    onToggleCart: () -> Unit
 ) {
     val listColor = remember(searchResult.listColor) { parseHexColor(searchResult.listColor) }
     val isPending = searchResult.item.status == ListItem.STATUS_PENDING
@@ -174,16 +215,61 @@ fun SearchResultRow(
         modifier = Modifier
             .fillMaxWidth()
             .clip(RoundedCornerShape(16.dp))
-            .background(MaterialTheme.colorScheme.surface)
+            .background(
+                if (isPending) MaterialTheme.colorScheme.surface
+                else MaterialTheme.colorScheme.surfaceVariant.copy(alpha = 0.5f)
+            )
             .clickable(onClick = onClick)
-            .padding(16.dp),
+            .padding(horizontal = 12.dp, vertical = 12.dp),
         verticalAlignment = Alignment.CenterVertically
     ) {
+        if (isPending) {
+            Box(
+                modifier = Modifier
+                    .size(28.dp)
+                    .clip(CircleShape)
+                    .clickable(onClick = onToggleCart),
+                contentAlignment = Alignment.Center
+            ) {
+                Icon(
+                    imageVector = Icons.Outlined.Circle,
+                    contentDescription = null,
+                    tint = listColor,
+                    modifier = Modifier.size(24.dp)
+                )
+            }
+        } else {
+            Box(
+                modifier = Modifier
+                    .size(28.dp)
+                    .clip(CircleShape)
+                    .clickable(onClick = onToggleCart),
+                contentAlignment = Alignment.Center
+            ) {
+                Box(
+                    modifier = Modifier
+                        .size(24.dp)
+                        .clip(CircleShape)
+                        .background(listColor),
+                    contentAlignment = Alignment.Center
+                ) {
+                    Icon(
+                        imageVector = Icons.Default.Check,
+                        contentDescription = null,
+                        tint = androidx.compose.ui.graphics.Color.White,
+                        modifier = Modifier.size(16.dp)
+                    )
+                }
+            }
+        }
+
+        Spacer(modifier = Modifier.width(8.dp))
+
         Box(
             modifier = Modifier
                 .size(10.dp, 36.dp)
                 .clip(RoundedCornerShape(4.dp))
-                .background(listColor)
+                .background(if (isPending) listColor else listColor.copy(alpha = 0.5f))
         )
 
         Spacer(modifier = Modifier.width(12.dp))
@@ -192,8 +278,12 @@ fun SearchResultRow(
             Row(verticalAlignment = Alignment.CenterVertically) {
                 Text(
                     text = searchResult.item.name,
-                    style = MaterialTheme.typography.titleMedium.copy(fontWeight = FontWeight.Bold),
-                    color = MaterialTheme.colorScheme.onSurface
+                    style = MaterialTheme.typography.titleMedium.copy(
+                        fontWeight = if (isPending) FontWeight.Bold else FontWeight.Normal,
+                        textDecoration = if (isPending) TextDecoration.None else TextDecoration.LineThrough
+                    ),
+                    color = if (isPending) MaterialTheme.colorScheme.onSurface
+                    else MaterialTheme.colorScheme.onSurfaceVariant.copy(alpha = 0.7f)
                 )
                 if (searchResult.item.quantity > 1) {
                     Spacer(modifier = Modifier.width(6.dp))

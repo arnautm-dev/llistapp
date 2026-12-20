@@ -48,7 +48,7 @@ fun AppNavHost(
         Screen.Auth
     }
 
-    LaunchedEffect(currentUser) {
+    LaunchedEffect(authState) {
         if (currentUser == null && authState !is AuthUiState.Success) {
             navController.navigate(Screen.Auth) {
                 popUpTo(0) { inclusive = true }
@@ -110,9 +110,12 @@ fun AppNavHost(
             NewListScreen(
                 listViewModel = listViewModel,
                 onBack = { navController.popBackStack() },
-                onListCreated = { newId ->
-                    navController.popBackStack()
-                    navController.navigate(Screen.listDetailsRoute(newId))
+                onListCreated = { _ ->
+                    if (!navController.popBackStack(Screen.Home, inclusive = false)) {
+                        navController.navigate(Screen.Home) {
+                            popUpTo(Screen.Home) { inclusive = true }
+                        }
+                    }
                 },
                 currentUserId = uid
             )

@@ -1,7 +1,13 @@
 package com.arnautmdev.llistapp.ui.screens
 
+import android.content.ClipData
 import android.content.Intent
 import android.widget.Toast
+import androidx.core.content.FileProvider
+import java.io.File
+import java.text.SimpleDateFormat
+import java.util.Date
+import java.util.Locale
 import androidx.compose.foundation.background
 import androidx.compose.foundation.clickable
 import androidx.compose.foundation.layout.Arrangement
@@ -14,6 +20,7 @@ import androidx.compose.foundation.layout.fillMaxWidth
 import androidx.compose.foundation.layout.height
 import androidx.compose.foundation.layout.padding
 import androidx.compose.foundation.layout.size
+import androidx.compose.foundation.layout.statusBarsPadding
 import androidx.compose.foundation.layout.width
 import androidx.compose.foundation.rememberScrollState
 import androidx.compose.foundation.shape.CircleShape
@@ -91,6 +98,7 @@ fun AccountScreen(
                 modifier = Modifier
                     .fillMaxWidth()
                     .background(MaterialTheme.colorScheme.background)
+                    .statusBarsPadding()
                     .padding(horizontal = 12.dp, vertical = 8.dp),
                 verticalAlignment = Alignment.CenterVertically
             ) {
@@ -293,12 +301,26 @@ fun AccountScreen(
                             scope.launch {
                                 try {
                                     val jsonString = settingsViewModel.exportJsonData()
-                                    val sendIntent = Intent().apply {
-                                        action = Intent.ACTION_SEND
-                                        putExtra(Intent.EXTRA_TEXT, jsonString)
+                                    val exportsDir = File(context.cacheDir, "exports").apply { mkdirs() }
+                                    val timestamp = SimpleDateFormat("yyyyMMdd_HHmmss", Locale.getDefault()).format(Date())
+                                    val exportFile = File(exportsDir, "llistapp_export_$timestamp.json")
+                                    exportFile.writeText(jsonString, Charsets.UTF_8)
+
+                                    val contentUri = FileProvider.getUriForFile(
+                                        context,
+                                        "${context.packageName}.fileprovider",
+                                        exportFile
+                                    )
+
+                                    val sendIntent = Intent(Intent.ACTION_SEND).apply {
                                         type = "application/json"
+                                        putExtra(Intent.EXTRA_STREAM, contentUri)
+                                        clipData = ClipData.newRawUri("", contentUri)
+                                        addFlags(Intent.FLAG_GRANT_READ_URI_PERMISSION)
                                     }
-                                    val shareIntent = Intent.createChooser(sendIntent, "Export LlistApp Data")
+                                    val shareIntent = Intent.createChooser(sendIntent, "Export LlistApp Data").apply {
+                                        addFlags(Intent.FLAG_ACTIVITY_NEW_TASK)
+                                    }
                                     context.startActivity(shareIntent)
                                 } catch (_: Exception) {
                                     Toast.makeText(context, context.getString(R.string.export_error), Toast.LENGTH_SHORT).show()

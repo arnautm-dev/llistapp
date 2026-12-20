@@ -13,6 +13,7 @@ import kotlinx.coroutines.delay
 import kotlinx.coroutines.flow.MutableStateFlow
 import kotlinx.coroutines.flow.StateFlow
 import kotlinx.coroutines.flow.asStateFlow
+import kotlinx.coroutines.flow.catch
 import kotlinx.coroutines.flow.combine
 import kotlinx.coroutines.launch
 
@@ -48,6 +49,7 @@ class ListViewModel(
     val error: StateFlow<String?> = _error.asStateFlow()
 
     private var itemsJob: Job? = null
+    private val listItemJobs = mutableMapOf<String, Job>()
     private var periodicCleanJob: Job? = null
 
     init {
@@ -58,9 +60,33 @@ class ListViewModel(
     private fun observeListsAndOrder() {
         viewModelScope.launch {
             combine(
-                listRepository.getListsFlow(),
-                preferencesRepository.listOrderFlow
-            ) { remoteLists, savedOrder ->
+                listRepository.getListsFlow().catch { e ->
+                    _error.value = e.message
+                    emit(emptyList())
+                },
+                preferencesRepository.listOrderFlow,
+                _itemsMap
+            ) { remoteLists, savedOrder, itemsMap ->
+                // Sync item listeners for all lists so counts stay live on app open
+                val currentIds = remoteLists.map { it.id }.toSet()
+                val removedIds = listItemJobs.keys.filter { it !in currentIds }
+                removedIds.forEach { id ->
+                    listItemJobs.remove(id)?.cancel()
+                }
+                remoteLists.forEach { list ->
+                    if (list.id !in listItemJobs) {
+                        listItemJobs[list.id] = viewModelScope.launch {
+                            listRepository.getItemsFlow(list.id)
+                                .catch { e -> _error.value = e.message }
+                                .collect { items ->
+                                val updatedMap = _itemsMap.value.toMutableMap()
+                                updatedMap[list.id] = items
+                                _itemsMap.value = updatedMap
+                            }
+                        }
+                    }
+                }
+
                 val orderedLists = if (savedOrder.isEmpty()) {
                     remoteLists
                 } else {
@@ -72,7 +98,7 @@ class ListViewModel(
 
                 // Update items for each list to get exact counts
                 orderedLists.map { list ->
-                    val items = _itemsMap.value[list.id] ?: emptyList()
+                    val items = itemsMap[list.id] ?: emptyList()
                     val pending = items.count { it.status == ListItem.STATUS_PENDING }
                     val inCart = items.count { it.status == ListItem.STATUS_IN_CART }
                     list.copy(pendingCount = pending, inCartCount = inCart)
@@ -89,7 +115,9 @@ class ListViewModel(
             // Clean expired cart items on list view
             listRepository.cleanExpiredCartItems()
 
-            listRepository.getItemsFlow(listId).collect { items ->
+            listRepository.getItemsFlow(listId)
+                .catch { e -> _error.value = e.message }
+                .collect { items ->
                 _currentListItems.value = items
 
                 // Update items map for counts
@@ -193,7 +221,13 @@ class ListViewModel(
     fun markItemAsInCart(listId: String, itemId: String) {
         viewModelScope.launch {
             val result = listRepository.markItemAsInCart(listId, itemId)
-            if (result.isFailure) {
+            if (result.isSuccess) {
+                _searchResults.value = _searchResults.value.map {
+                    if (it.listId == listId && it.item.id == itemId) {
+                        it.copy(item = it.item.copy(status = ListItem.STATUS_IN_CART))
+                    } else it
+                }
+            } else {
                 _error.value = result.exceptionOrNull()?.localizedMessage
             }
         }
@@ -202,7 +236,13 @@ class ListViewModel(
     fun reopenItem(listId: String, itemId: String) {
         viewModelScope.launch {
             val result = listRepository.reopenItem(listId, itemId)
-            if (result.isFailure) {
+            if (result.isSuccess) {
+                _searchResults.value = _searchResults.value.map {
+                    if (it.listId == listId && it.item.id == itemId) {
+                        it.copy(item = it.item.copy(status = ListItem.STATUS_PENDING))
+                    } else it
+                }
+            } else {
                 _error.value = result.exceptionOrNull()?.localizedMessage
             }
         }

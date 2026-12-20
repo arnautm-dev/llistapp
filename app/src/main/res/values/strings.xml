@@ -23,7 +23,7 @@
 
     <!-- List Details -->
     <string name="pending_status_fmt">%1$d pendents · %2$s</string>
-    <string name="items_completed_fmt">%1$d DE %2$d ARTICLES FETS</string>
+    <string name="items_completed_fmt">%1$d DE %2$d ARTICLES A LA CISTELLA</string>
     <string name="add_item_placeholder">Afegeix un article...</string>
     <string name="add_button">Afegir</string>
     <string name="section_to_buy">PER COMPRAR  ·  %1$d</string>
