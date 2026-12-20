@@ -1,0 +1,124 @@
+# LlistApp Custom License (LCL) 1.0
+
+**Copyright © 2026 arnautm-dev. All rights reserved.**
+
+## 1. Definitions
+
+For the purposes of this license:
+
+- **Original Software:** The original LlistApp application and its source code.
+- **Author:** arnautm-dev, the original creator and copyright holder of LlistApp.
+- **Derivative Work:** Any modified, adapted or extended version of the Original Software.
+- **Redistribution:** Making the software or any derivative version available to other individuals or organizations.
+- **Commercial Distribution:** Distribution of the software as part of a commercial offering, product or service, or for commercial benefit.
+- **Monetization:** Generating revenue through advertising, subscriptions, in-app purchases, paid features, sponsorships or other revenue-generating mechanisms associated with the software.
+
+## 2. Grant of Rights
+
+Subject to compliance with this license, the Author grants permission to any individual or organization to:
+
+- Use the software for personal purposes.
+- Use the software internally within an organization, including for commercial business activities.
+- Study and inspect the source code.
+- Modify, adapt and extend the source code.
+- Create derivative works.
+- Redistribute unmodified copies free of charge for non-commercial purposes.
+- Publish modified versions free of charge, provided that all conditions of this license are respected.
+
+## 3. Attribution Requirements
+
+Any use or redistribution of the software must preserve the original copyright notices and attribution information.
+
+Redistributed copies and derivative works must:
+
+- Clearly acknowledge arnautm-dev as the original author.
+- Include a reference to the original LlistApp project repository.
+- Preserve the original copyright and license notices.
+- Include the complete original license text.
+
+Derivative applications must also display an appropriate acknowledgment of the original LlistApp project and its author in an information, credits or about section.
+
+## 4. Source Code Availability and Derivative Works
+
+Anyone publishing or redistributing a modified version of LlistApp must:
+
+- Make the complete corresponding source code of that version publicly available.
+- Include all modifications and additions necessary to reproduce the distributed version.
+- Release the derivative work under exactly the same LlistApp Custom License (LCL) 1.0.
+- Preserve all original copyright and attribution notices.
+- Clearly identify the modifications made and distinguish the derivative work from the original application.
+
+It is not permitted to distribute a modified version while withholding its corresponding source code.
+
+## 5. Commercial Restrictions
+
+The following activities are prohibited without the Author's prior express written permission:
+
+- Selling the original software or any derivative work.
+- Commercially distributing the software, whether modified or unmodified.
+- Including the software in paid software packages or commercial application bundles.
+- Charging users for access to the software or its functionality.
+- Monetizing the software through advertising, subscriptions, in-app purchases, paid features, sponsorships or other revenue-generating mechanisms.
+
+These restrictions do not prohibit internal organizational use as expressly permitted in Section 2.
+
+Any commercial distribution or monetization requires prior written authorization from the Author.
+
+## 6. Trademark and Branding
+
+This license does not grant permission to use the LlistApp name, official logo, visual identity or other protected branding elements.
+
+Derivative works must use a distinct name and visual identity unless the Author has granted explicit permission.
+
+No derivative work may be presented as an official release of LlistApp or imply endorsement, sponsorship or affiliation with the Author.
+
+## 7. Redistribution of Original Software
+
+Unmodified copies of LlistApp may be redistributed free of charge for non-commercial purposes, provided that:
+
+- This license is included in its entirety.
+- Original copyright notices are preserved.
+- The original Author is properly credited.
+- No additional restrictions are imposed on recipients that conflict with this license.
+
+Commercial redistribution remains prohibited without prior written authorization.
+
+## 8. Third-Party Components
+
+This license applies only to the original software and components owned by the Author.
+
+Third-party libraries, frameworks, assets and dependencies remain subject to their respective licenses and terms.
+
+Nothing in this license overrides the rights granted by applicable third-party licenses.
+
+## 9. Termination
+
+Any violation of the conditions of this license automatically terminates the permissions granted to the violating party, to the extent permitted by applicable law.
+
+Rights may be reinstated only through explicit written authorization from the Author.
+
+## 10. Disclaimer of Warranty
+
+THE SOFTWARE IS PROVIDED "AS IS", WITHOUT WARRANTY OF ANY KIND, EXPRESS OR IMPLIED, INCLUDING BUT NOT LIMITED TO WARRANTIES OF MERCHANTABILITY, FITNESS FOR A PARTICULAR PURPOSE AND NON-INFRINGEMENT.
+
+THE AUTHOR DOES NOT GUARANTEE THAT THE SOFTWARE WILL BE ERROR-FREE, SECURE, AVAILABLE OR SUITABLE FOR ANY PARTICULAR PURPOSE.
+
+## 11. Limitation of Liability
+
+TO THE MAXIMUM EXTENT PERMITTED BY APPLICABLE LAW, THE AUTHOR SHALL NOT BE LIABLE FOR ANY CLAIM, DAMAGES OR OTHER LIABILITY ARISING FROM THE USE OF, INABILITY TO USE, MODIFICATION OR DISTRIBUTION OF THE SOFTWARE.
+
+Nothing in this section excludes liability that cannot legally be excluded under applicable law.
+
+## 12. Applicable Law
+
+This license shall be interpreted in accordance with applicable copyright and intellectual property laws.
+
+Any provisions that are found unenforceable shall be limited or modified to the minimum extent necessary, without affecting the remaining provisions.
+
+## 13. Acceptance
+
+By using, modifying or redistributing LlistApp, the recipient agrees to comply with the terms and conditions of this license.
+
+**LlistApp Custom License (LCL) 1.0**
+
+Copyright © 2026 arnautm-dev. All rights reserved.

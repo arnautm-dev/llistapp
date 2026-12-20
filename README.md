@@ -334,12 +334,14 @@ Consulta [`docs/CONTRIBUTING.md`](docs/CONTRIBUTING.md) per conèixer com prepar
 
 ---
 
-## Llicència
+## License
 
-Actualment **no s'ha definit cap fitxer `LICENSE`** al repositori. La llicència està **pendent de decisió** per part de l'autor.
+LlistApp is distributed under the **LlistApp Custom License (LCL) 1.0**.
 
-Algunes opcions habituals per a projectes d'aquest tipus són:
-- **MIT License** (permissiva, molt habitual en projectes de codi obert).
-- **Apache License 2.0** (permissiva amb concessió explícita de patent).
-- **GPL-3.0** (copyleft, obliga les obres derivades a mantenir la mateixa llicència).
-- **Tots els drets reservats** (si el repositori no es vol publicar com a codi obert).
+This is a custom source-available license that allows personal use, internal organizational use, modification and non-commercial redistribution, subject to specific attribution, source code availability and branding requirements.
+
+Commercial distribution and monetization are prohibited without prior written authorization from the original author.
+
+See the [`LICENSE`](/docs/LICENSE) file for the complete terms and conditions.
+
+**Copyright © 2026 arnautm-dev. All rights reserved.**
