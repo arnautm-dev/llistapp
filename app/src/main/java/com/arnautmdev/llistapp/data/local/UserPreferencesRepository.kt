@@ -22,6 +22,7 @@ class UserPreferencesRepository(private val context: Context) {
         val NOTIFICATIONS_ENABLED = booleanPreferencesKey("notifications_enabled")
         val LIST_ORDER = stringPreferencesKey("list_order")
         val LAST_NOTIFICATION_TIME = longPreferencesKey("last_notification_time")
+        val ONBOARDING_COMPLETED = booleanPreferencesKey("onboarding_completed")
     }
 
     val languageFlow: Flow<String> = context.dataStore.data.map { prefs ->
@@ -48,6 +49,10 @@ class UserPreferencesRepository(private val context: Context) {
 
     val lastNotificationTimeFlow: Flow<Long> = context.dataStore.data.map { prefs ->
         prefs[PreferencesKeys.LAST_NOTIFICATION_TIME] ?: 0L
+    }
+
+    val onboardingCompletedFlow: Flow<Boolean> = context.dataStore.data.map { prefs ->
+        prefs[PreferencesKeys.ONBOARDING_COMPLETED] ?: false
     }
 
     suspend fun setLanguage(languageCode: String) {
@@ -77,6 +82,12 @@ class UserPreferencesRepository(private val context: Context) {
     suspend fun updateLastNotificationTime(timestamp: Long) {
         context.dataStore.edit { prefs ->
             prefs[PreferencesKeys.LAST_NOTIFICATION_TIME] = timestamp
+        }
+    }
+
+    suspend fun setOnboardingCompleted(completed: Boolean) {
+        context.dataStore.edit { prefs ->
+            prefs[PreferencesKeys.ONBOARDING_COMPLETED] = completed
         }
     }
 }

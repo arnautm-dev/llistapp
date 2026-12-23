@@ -96,4 +96,39 @@
     <string name="error_generic">Ha ocurrido un error.</string>
     <string name="updated_just_now">actualizada ahora</string>
     <string name="updated_mins_ago">actualizada hace %1$d min</string>
+
+    <!-- Onboarding -->
+    <string name="onboarding_skip">Saltar</string>
+    <string name="onboarding_back">Atrás</string>
+    <string name="onboarding_next">Siguiente</string>
+    <string name="onboarding_start">Empezar</string>
+
+    <string name="onboarding_lists_title">Gestiona tus listas</string>
+    <string name="onboarding_lists_desc">Crea y organiza varias listas de la compra con colores identificadores, cada una con sus propios productos.</string>
+    <string name="onboarding_lists_sample_1">Supermercado</string>
+    <string name="onboarding_lists_sample_2">Frutería</string>
+    <string name="onboarding_lists_sample_3">Farmacia</string>
+
+    <string name="onboarding_products_title">Controla cada producto</string>
+    <string name="onboarding_products_desc">Añade productos rápidamente, márcalos como comprados cuando los tengas o elimínalos con un solo toque.</string>
+    <string name="onboarding_products_sample_1">Leche entera</string>
+    <string name="onboarding_products_sample_2">Pan integral</string>
+    <string name="onboarding_products_sample_3">Aceite de oliva</string>
+
+    <string name="onboarding_cart_title">Productos en la cesta</string>
+    <string name="onboarding_cart_desc">Consulta los productos comprados en una sección independiente. Se eliminan automáticamente después de una hora.</string>
+    <string name="onboarding_cart_badge">Auto-limpieza en 1 h</string>
+
+    <string name="onboarding_search_title">Búsqueda global</string>
+    <string name="onboarding_search_desc">Encuentra rápidamente cualquier producto entre todas tus listas mediante la búsqueda absoluta.</string>
+    <string name="onboarding_search_sample_query">Leche</string>
+
+    <string name="onboarding_sync_title">Sincronización en la nube</string>
+    <string name="onboarding_sync_desc">Mantén tus listas y productos asociados a tu cuenta para recuperarlos siempre que inicies sesión.</string>
+    <string name="onboarding_sync_badge">Siempre sincronizado</string>
+
+    <string name="onboarding_theme_title">Personaliza la apariencia</string>
+    <string name="onboarding_theme_desc">Elige el tema claro u oscuro que mejor se adapte a ti y configura el idioma de la aplicación.</string>
+    <string name="onboarding_theme_light_label">Claro</string>
+    <string name="onboarding_theme_dark_label">Oscuro</string>
 </resources>

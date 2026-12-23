@@ -96,4 +96,39 @@
     <string name="error_generic">An error occurred.</string>
     <string name="updated_just_now">updated just now</string>
     <string name="updated_mins_ago">updated %1$d min ago</string>
+
+    <!-- Onboarding -->
+    <string name="onboarding_skip">Skip</string>
+    <string name="onboarding_back">Back</string>
+    <string name="onboarding_next">Next</string>
+    <string name="onboarding_start">Get started</string>
+
+    <string name="onboarding_lists_title">Manage your lists</string>
+    <string name="onboarding_lists_desc">Create and organize multiple shopping lists with identifier colors, each with its own products.</string>
+    <string name="onboarding_lists_sample_1">Supermarket</string>
+    <string name="onboarding_lists_sample_2">Greengrocer</string>
+    <string name="onboarding_lists_sample_3">Pharmacy</string>
+
+    <string name="onboarding_products_title">Manage every item</string>
+    <string name="onboarding_products_desc">Quickly add products, mark them as bought when you get them, or delete them with a single tap.</string>
+    <string name="onboarding_products_sample_1">Whole milk</string>
+    <string name="onboarding_products_sample_2">Whole wheat bread</string>
+    <string name="onboarding_products_sample_3">Olive oil</string>
+
+    <string name="onboarding_cart_title">Items in cart</string>
+    <string name="onboarding_cart_desc">Check bought products in a dedicated section. They are automatically removed after one hour.</string>
+    <string name="onboarding_cart_badge">Auto-cleans in 1 h</string>
+
+    <string name="onboarding_search_title">Global search</string>
+    <string name="onboarding_search_desc">Quickly find any product across all your lists using global search.</string>
+    <string name="onboarding_search_sample_query">Milk</string>
+
+    <string name="onboarding_sync_title">Cloud sync</string>
+    <string name="onboarding_sync_desc">Keep your lists and products linked to your account so you can restore them whenever you sign in.</string>
+    <string name="onboarding_sync_badge">Always synced</string>
+
+    <string name="onboarding_theme_title">Customize appearance</string>
+    <string name="onboarding_theme_desc">Choose the light or dark theme that suits you best and set your preferred app language.</string>
+    <string name="onboarding_theme_light_label">Light</string>
+    <string name="onboarding_theme_dark_label">Dark</string>
 </resources>

@@ -27,6 +27,9 @@ class SettingsViewModel(
     val notificationsEnabled: StateFlow<Boolean> = preferencesRepository.notificationsEnabledFlow
         .stateIn(viewModelScope, SharingStarted.WhileSubscribed(5000), true)
 
+    val onboardingCompleted: StateFlow<Boolean?> = preferencesRepository.onboardingCompletedFlow
+        .stateIn(viewModelScope, SharingStarted.WhileSubscribed(5000), null)
+
     fun setLanguage(languageCode: String) {
         viewModelScope.launch {
             preferencesRepository.setLanguage(languageCode)
@@ -42,6 +45,12 @@ class SettingsViewModel(
     fun setNotificationsEnabled(enabled: Boolean) {
         viewModelScope.launch {
             preferencesRepository.setNotificationsEnabled(enabled)
+        }
+    }
+
+    fun setOnboardingCompleted(completed: Boolean) {
+        viewModelScope.launch {
+            preferencesRepository.setOnboardingCompleted(completed)
         }
     }
 

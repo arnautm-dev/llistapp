@@ -14,6 +14,7 @@ import com.arnautmdev.llistapp.ui.screens.AuthScreen
 import com.arnautmdev.llistapp.ui.screens.HomeScreen
 import com.arnautmdev.llistapp.ui.screens.ListDetailsScreen
 import com.arnautmdev.llistapp.ui.screens.NewListScreen
+import com.arnautmdev.llistapp.ui.screens.OnboardingScreen
 import com.arnautmdev.llistapp.ui.screens.SearchScreen
 import com.arnautmdev.llistapp.ui.viewmodel.AuthUiState
 import com.arnautmdev.llistapp.ui.viewmodel.AuthViewModel
@@ -21,6 +22,7 @@ import com.arnautmdev.llistapp.ui.viewmodel.ListViewModel
 import com.arnautmdev.llistapp.ui.viewmodel.SettingsViewModel
 
 object Screen {
+    const val Onboarding = "onboarding"
     const val Auth = "auth"
     const val Home = "home"
     const val ListDetails = "list_details/{listId}"
@@ -40,18 +42,29 @@ fun AppNavHost(
     webClientId: String
 ) {
     val authState by authViewModel.uiState.collectAsState()
+    val onboardingCompleted by settingsViewModel.onboardingCompleted.collectAsState()
     val currentUser = authViewModel.currentUser
+    val isAuthenticated = currentUser != null || authState is AuthUiState.Success
 
-    val startDestination = if (currentUser != null || authState is AuthUiState.Success) {
-        Screen.Home
-    } else {
-        Screen.Auth
+    // Wait for local onboarding preference to load when unauthenticated to avoid screen flash
+    if (!isAuthenticated && onboardingCompleted == null) {
+        return
     }
 
-    LaunchedEffect(authState) {
-        if (currentUser == null && authState !is AuthUiState.Success) {
-            navController.navigate(Screen.Auth) {
-                popUpTo(0) { inclusive = true }
+    val startDestination = when {
+        isAuthenticated -> Screen.Home
+        onboardingCompleted == true -> Screen.Auth
+        else -> Screen.Onboarding
+    }
+
+    LaunchedEffect(authState, onboardingCompleted) {
+        if (!isAuthenticated && onboardingCompleted != null) {
+            val target = if (onboardingCompleted == true) Screen.Auth else Screen.Onboarding
+            val currentRoute = navController.currentBackStackEntry?.destination?.route
+            if (currentRoute != null && currentRoute != Screen.Auth && currentRoute != Screen.Onboarding) {
+                navController.navigate(target) {
+                    popUpTo(0) { inclusive = true }
+                }
             }
         }
     }
@@ -60,6 +73,17 @@ fun AppNavHost(
         navController = navController,
         startDestination = startDestination
     ) {
+        composable(Screen.Onboarding) {
+            OnboardingScreen(
+                onFinish = {
+                    settingsViewModel.setOnboardingCompleted(true)
+                    navController.navigate(Screen.Auth) {
+                        popUpTo(Screen.Onboarding) { inclusive = true }
+                    }
+                }
+            )
+        }
+
         composable(Screen.Auth) {
             AuthScreen(
                 authViewModel = authViewModel,

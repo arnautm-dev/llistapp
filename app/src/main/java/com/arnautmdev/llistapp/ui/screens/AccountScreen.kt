@@ -508,6 +508,7 @@ fun AccountScreen(
                 Button(
                     onClick = {
                         showLogoutDialog = false
+                        settingsViewModel.setOnboardingCompleted(false)
                         authViewModel.signOut()
                     },
                     colors = ButtonDefaults.buttonColors(containerColor = MaterialTheme.colorScheme.error)
