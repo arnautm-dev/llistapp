@@ -334,12 +334,8 @@ Consulta [`docs/CONTRIBUTING.md`](docs/CONTRIBUTING.md) per conèixer com prepar
 
 ## License
 
-LlistApp is distributed under the **LlistApp Custom License (LCL) 1.0**.
+LlistApp is distributed under the **MIT License**.
 
-This is a custom source-available license that allows personal use, internal organizational use, modification and non-commercial redistribution, subject to specific attribution, source code availability and branding requirements.
+See the [`LICENSE`](docs/LICENSE) file for the complete terms and conditions.
 
-Commercial distribution and monetization are prohibited without prior written authorization from the original author.
-
-See the [`LICENSE`](/docs/LICENSE) file for the complete terms and conditions.
-
-**Copyright © 2026 arnautm-dev. All rights reserved.**
+**Copyright © 2026 arnautm-dev.**

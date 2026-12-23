@@ -75,6 +75,15 @@
     <string name="export_data">Export copy</string>
     <string name="section_about">ADDITIONAL INFORMATION</string>
     <string name="app_version">App version</string>
+    <string name="developer_label">Developer</string>
+    <string name="developer_name">arnautm-dev</string>
+    <string name="send_feedback">Send feedback</string>
+    <string name="send_feedback_subject">Feedback for LlistApp</string>
+    <string name="no_email_app">No email app found.</string>
+    <string name="license_label">License</string>
+    <string name="license_value">MIT License</string>
+    <string name="license_dialog_title">License</string>
+    <string name="license_dialog_msg">LlistApp is distributed under the MIT License.\n\n© 2026 arnautm-dev</string>
     <string name="privacy_policy">Privacy policy</string>
     <string name="logout">Sign out</string>
     <string name="logout_dialog_title">Sign out</string>

@@ -75,6 +75,15 @@
     <string name="export_data">Exportar còpia</string>
     <string name="section_about">INFORMACIÓ ADDICIONAL</string>
     <string name="app_version">Versió de l\'aplicació</string>
+    <string name="developer_label">Desenvolupador</string>
+    <string name="developer_name">arnautm-dev</string>
+    <string name="send_feedback">Enviar suggeriments</string>
+    <string name="send_feedback_subject">Suggeriment per a LlistApp</string>
+    <string name="no_email_app">No s\'ha trobat cap aplicació de correu.</string>
+    <string name="license_label">Llicència</string>
+    <string name="license_value">MIT License</string>
+    <string name="license_dialog_title">Llicència</string>
+    <string name="license_dialog_msg">LlistApp està distribuïda sota la llicència MIT.\n\n© 2026 arnautm-dev</string>
     <string name="privacy_policy">Política de privacitat</string>
     <string name="logout">Tancar sessió</string>
     <string name="logout_dialog_title">Tancar sessió</string>
