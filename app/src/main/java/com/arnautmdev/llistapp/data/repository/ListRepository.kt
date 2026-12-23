@@ -332,7 +332,7 @@ class ListRepository(
         }
 
         root.put("app", "LlistApp")
-        root.put("version", "1.0")
+        root.put("version", "5.2")
         root.put("exportedAt", System.currentTimeMillis())
         root.put("lists", listsArray)
         return root.toString(2)

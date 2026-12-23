@@ -6,8 +6,10 @@ import androidx.lifecycle.viewModelScope
 import com.arnautmdev.llistapp.data.local.UserPreferencesRepository
 import com.arnautmdev.llistapp.data.model.ListItem
 import com.arnautmdev.llistapp.data.model.ShoppingList
+import com.arnautmdev.llistapp.data.repository.AuthRepository
 import com.arnautmdev.llistapp.data.repository.ListRepository
 import com.arnautmdev.llistapp.data.repository.SearchResult
+import kotlinx.coroutines.ExperimentalCoroutinesApi
 import kotlinx.coroutines.Job
 import kotlinx.coroutines.delay
 import kotlinx.coroutines.flow.MutableStateFlow
@@ -15,12 +17,16 @@ import kotlinx.coroutines.flow.StateFlow
 import kotlinx.coroutines.flow.asStateFlow
 import kotlinx.coroutines.flow.catch
 import kotlinx.coroutines.flow.combine
+import kotlinx.coroutines.flow.flatMapLatest
+import kotlinx.coroutines.flow.flowOf
 import kotlinx.coroutines.launch
 
+@OptIn(ExperimentalCoroutinesApi::class)
 class ListViewModel(
     application: Application
 ) : AndroidViewModel(application) {
 
+    private val authRepository = AuthRepository()
     private val listRepository = ListRepository()
     private val preferencesRepository = UserPreferencesRepository(application.applicationContext)
 
@@ -59,11 +65,22 @@ class ListViewModel(
 
     private fun observeListsAndOrder() {
         viewModelScope.launch {
+            val remoteListsFlow = authRepository.authStateFlow.flatMapLatest { user ->
+                if (user == null) {
+                    listItemJobs.values.forEach { it.cancel() }
+                    listItemJobs.clear()
+                    _itemsMap.value = emptyMap()
+                    flowOf(emptyList())
+                } else {
+                    listRepository.getListsFlow().catch { e ->
+                        _error.value = e.message
+                        emit(emptyList())
+                    }
+                }
+            }
+
             combine(
-                listRepository.getListsFlow().catch { e ->
-                    _error.value = e.message
-                    emit(emptyList())
-                },
+                remoteListsFlow,
                 preferencesRepository.listOrderFlow,
                 _itemsMap
             ) { remoteLists, savedOrder, itemsMap ->

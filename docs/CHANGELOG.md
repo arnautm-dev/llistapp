@@ -4,8 +4,6 @@ Aquest document recull únicament els canvis i funcionalitats **verificats direc
 
 ## [LlistApp v5] — Estat actual del repositori
 
-> **Nota:** `../app/build.gradle.kts` declara `versionCode = 1` i `versionName = "1.0"`, i `AccountScreen.kt` mostra `"1.0.0"`.
-
 ### Funcionalitats identificades al codi
 - **Autenticació amb Google** mitjançant Android Credential Manager (`GetGoogleIdOption`) i Firebase Authentication, amb creació automàtica del perfil a `users/{uid}`.
 - **Gestió de múltiples llistes** (`HomeScreen`, `NewListScreen`, `ListDetailsScreen`):
