@@ -336,6 +336,6 @@ Consulta [`docs/CONTRIBUTING.md`](docs/CONTRIBUTING.md) per conèixer com prepar
 
 LlistApp is distributed under the **MIT License**.
 
-See the [`LICENSE`](docs/LICENSE) file for the complete terms and conditions.
+See the [`LICENSE`](LICENSE) file for the complete terms and conditions.
 
 **Copyright © 2026 arnautm-dev.**
