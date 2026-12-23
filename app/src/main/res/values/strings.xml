@@ -131,4 +131,19 @@
     <string name="onboarding_theme_desc">Tria el tema clar o fosc que millor s\'adapti a tu i configura l\'idioma de l\'aplicació.</string>
     <string name="onboarding_theme_light_label">Clar</string>
     <string name="onboarding_theme_dark_label">Fosc</string>
+
+    <!-- Announcements (Comunicats) -->
+    <string name="nav_announcements">Comunicats</string>
+    <string name="announcements_title">Comunicats</string>
+    <string name="announcements_subtitle">Avisos oficials i novetats de LlistApp</string>
+    <string name="announcements_empty_title">Cap comunicat</string>
+    <string name="announcements_empty_subtitle">Quan hi hagi novetats o avisos importants, apareixeran aquí.</string>
+    <string name="announcements_error_title">No s\'han pogut carregar els comunicats</string>
+    <string name="announcements_notification_fallback">Tens un nou comunicat oficial a LlistApp.</string>
+    <string name="announcement_type_informative">Informatiu</string>
+    <string name="announcement_type_update">Actualització</string>
+    <string name="announcement_type_important">Important</string>
+    <string name="announcement_unread_badge">Nou</string>
+    <string name="announcement_detail_title">Comunicat</string>
+    <string name="announcement_not_found">Aquest comunicat no està disponible.</string>
 </resources>

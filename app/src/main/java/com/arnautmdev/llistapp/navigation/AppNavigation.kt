@@ -1,6 +1,7 @@
 package com.arnautmdev.llistapp.navigation
 
 import androidx.compose.runtime.Composable
+import androidx.compose.runtime.CompositionLocalProvider
 import androidx.compose.runtime.LaunchedEffect
 import androidx.compose.runtime.collectAsState
 import androidx.compose.runtime.getValue
@@ -9,13 +10,17 @@ import androidx.navigation.NavType
 import androidx.navigation.compose.NavHost
 import androidx.navigation.compose.composable
 import androidx.navigation.navArgument
+import com.arnautmdev.llistapp.ui.components.LocalUnreadAnnouncementsCount
 import com.arnautmdev.llistapp.ui.screens.AccountScreen
+import com.arnautmdev.llistapp.ui.screens.AnnouncementDetailScreen
+import com.arnautmdev.llistapp.ui.screens.AnnouncementsScreen
 import com.arnautmdev.llistapp.ui.screens.AuthScreen
 import com.arnautmdev.llistapp.ui.screens.HomeScreen
 import com.arnautmdev.llistapp.ui.screens.ListDetailsScreen
 import com.arnautmdev.llistapp.ui.screens.NewListScreen
 import com.arnautmdev.llistapp.ui.screens.OnboardingScreen
 import com.arnautmdev.llistapp.ui.screens.SearchScreen
+import com.arnautmdev.llistapp.ui.viewmodel.AnnouncementViewModel
 import com.arnautmdev.llistapp.ui.viewmodel.AuthUiState
 import com.arnautmdev.llistapp.ui.viewmodel.AuthViewModel
 import com.arnautmdev.llistapp.ui.viewmodel.ListViewModel
@@ -28,9 +33,12 @@ object Screen {
     const val ListDetails = "list_details/{listId}"
     const val NewList = "new_list"
     const val Search = "search"
+    const val Announcements = "announcements"
+    const val AnnouncementDetail = "announcement_detail/{announcementId}"
     const val Account = "account"
 
     fun listDetailsRoute(listId: String) = "list_details/$listId"
+    fun announcementDetailRoute(announcementId: String) = "announcement_detail/$announcementId"
 }
 
 @Composable
@@ -39,12 +47,35 @@ fun AppNavHost(
     authViewModel: AuthViewModel,
     listViewModel: ListViewModel,
     settingsViewModel: SettingsViewModel,
+    announcementViewModel: AnnouncementViewModel,
+    pendingAnnouncementId: String? = null,
+    onAnnouncementDeepLinkConsumed: () -> Unit = {},
     webClientId: String
 ) {
     val authState by authViewModel.uiState.collectAsState()
     val onboardingCompleted by settingsViewModel.onboardingCompleted.collectAsState()
     val currentUser = authViewModel.currentUser
     val isAuthenticated = currentUser != null || authState is AuthUiState.Success
+
+    // Start observing announcements once authenticated
+    LaunchedEffect(currentUser?.uid) {
+        val uid = currentUser?.uid
+        if (!uid.isNullOrBlank()) {
+            announcementViewModel.startObserving(uid)
+        } else {
+            announcementViewModel.clear()
+        }
+    }
+
+    // Handle deep link from announcement notification
+    LaunchedEffect(pendingAnnouncementId, isAuthenticated) {
+        if (!pendingAnnouncementId.isNullOrBlank() && isAuthenticated) {
+            navController.navigate(Screen.announcementDetailRoute(pendingAnnouncementId)) {
+                launchSingleTop = true
+            }
+            onAnnouncementDeepLinkConsumed()
+        }
+    }
 
     // Wait for local onboarding preference to load when unauthenticated to avoid screen flash
     if (!isAuthenticated && onboardingCompleted == null) {
@@ -69,6 +100,9 @@ fun AppNavHost(
         }
     }
 
+    val announcementUiState by announcementViewModel.uiState.collectAsState()
+
+    CompositionLocalProvider(LocalUnreadAnnouncementsCount provides announcementUiState.unreadCount) {
     NavHost(
         navController = navController,
         startDestination = startDestination
@@ -161,10 +195,38 @@ fun AppNavHost(
             )
         }
 
+        composable(Screen.Announcements) {
+            AnnouncementsScreen(
+                announcementViewModel = announcementViewModel,
+                onBack = { navController.popBackStack() },
+                onOpenAnnouncement = { announcementId ->
+                    navController.navigate(Screen.announcementDetailRoute(announcementId))
+                }
+            )
+        }
+
+        composable(
+            route = Screen.AnnouncementDetail,
+            arguments = listOf(navArgument("announcementId") { type = NavType.StringType })
+        ) { backStackEntry ->
+            val announcementId = backStackEntry.arguments?.getString("announcementId") ?: ""
+            val uid = authViewModel.currentUser?.uid ?: ""
+            AnnouncementDetailScreen(
+                announcementId = announcementId,
+                currentUserId = uid,
+                announcementViewModel = announcementViewModel,
+                onBack = { navController.popBackStack() }
+            )
+        }
+
         composable(Screen.Account) {
             AccountScreen(
                 authViewModel = authViewModel,
                 settingsViewModel = settingsViewModel,
+                unreadAnnouncementsCount = announcementUiState.unreadCount,
+                onOpenAnnouncements = {
+                    navController.navigate(Screen.Announcements)
+                },
                 onBack = { navController.popBackStack() },
                 onNavigateBottomNav = { route ->
                     navController.navigate(route) {
@@ -175,5 +237,6 @@ fun AppNavHost(
                 }
             )
         }
+    }
     }
 }

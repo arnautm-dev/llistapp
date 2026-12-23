@@ -72,6 +72,8 @@ import kotlinx.coroutines.launch
 fun AccountScreen(
     authViewModel: AuthViewModel,
     settingsViewModel: SettingsViewModel,
+    unreadAnnouncementsCount: Int = 0,
+    onOpenAnnouncements: () -> Unit = {},
     onBack: () -> Unit,
     onNavigateBottomNav: (String) -> Unit
 ) {
@@ -201,6 +203,51 @@ fun AccountScreen(
             }
 
             Spacer(modifier = Modifier.height(28.dp))
+
+            // COMUNICATS SECTION
+            Card(
+                onClick = onOpenAnnouncements,
+                modifier = Modifier.fillMaxWidth(),
+                shape = RoundedCornerShape(20.dp),
+                colors = CardDefaults.cardColors(containerColor = MaterialTheme.colorScheme.surface)
+            ) {
+                Row(
+                    modifier = Modifier
+                        .fillMaxWidth()
+                        .padding(horizontal = 20.dp, vertical = 16.dp),
+                    verticalAlignment = Alignment.CenterVertically,
+                    horizontalArrangement = Arrangement.SpaceBetween
+                ) {
+                    Column(modifier = Modifier.weight(1f)) {
+                        Text(
+                            text = stringResource(R.string.announcements_title),
+                            style = MaterialTheme.typography.bodyLarge.copy(fontWeight = FontWeight.Medium),
+                            color = MaterialTheme.colorScheme.onSurface
+                        )
+                    }
+
+                    Row(verticalAlignment = Alignment.CenterVertically) {
+                        if (unreadAnnouncementsCount > 0) {
+                            Box(
+                                modifier = Modifier
+                                    .size(10.dp)
+                                    .clip(CircleShape)
+                                    .background(MaterialTheme.colorScheme.error)
+                            )
+                            Spacer(modifier = Modifier.width(12.dp))
+                        }
+                        Icon(
+                            imageVector = Icons.Default.ArrowOutward,
+                            contentDescription = null,
+                            tint = MaterialTheme.colorScheme.onSurfaceVariant,
+                            modifier = Modifier.size(20.dp)
+                        )
+                    }
+                }
+            }
+
+            Spacer(modifier = Modifier.height(24.dp))
+
 
             // PREFERÈNCIES SECTION
             Text(

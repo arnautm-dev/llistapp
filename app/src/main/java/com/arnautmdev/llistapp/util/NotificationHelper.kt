@@ -14,19 +14,33 @@ import com.arnautmdev.llistapp.R
 object NotificationHelper {
 
     private const val CHANNEL_ID = "llistapp_channel_id"
+    const val ANNOUNCEMENTS_CHANNEL_ID = "llistapp_announcements_channel_id"
+    const val EXTRA_ANNOUNCEMENT_ID = "announcementId"
+    const val EXTRA_ANNOUNCEMENT_TYPE = "type"
     private const val NOTIFICATION_ID = 1001
 
     fun createNotificationChannel(context: Context) {
         if (Build.VERSION.SDK_INT >= Build.VERSION_CODES.O) {
-            val name = "LlistApp Notifications"
-            val descriptionText = "Notificacions de llistes de la compra pendents"
-            val importance = NotificationManager.IMPORTANCE_DEFAULT
-            val channel = NotificationChannel(CHANNEL_ID, name, importance).apply {
-                description = descriptionText
-            }
             val notificationManager: NotificationManager =
                 context.getSystemService(Context.NOTIFICATION_SERVICE) as NotificationManager
-            notificationManager.createNotificationChannel(channel)
+
+            val itemsChannel = NotificationChannel(
+                CHANNEL_ID,
+                "LlistApp Notifications",
+                NotificationManager.IMPORTANCE_DEFAULT
+            ).apply {
+                description = "Notificacions de llistes de la compra pendents"
+            }
+            notificationManager.createNotificationChannel(itemsChannel)
+
+            val announcementsChannel = NotificationChannel(
+                ANNOUNCEMENTS_CHANNEL_ID,
+                "Comunicats de LlistApp",
+                NotificationManager.IMPORTANCE_HIGH
+            ).apply {
+                description = "Avisos i comunicats oficials de LlistApp"
+            }
+            notificationManager.createNotificationChannel(announcementsChannel)
         }
     }
 
@@ -58,12 +72,63 @@ object NotificationHelper {
             .setContentIntent(pendingIntent)
             .setAutoCancel(true)
 
+        notifySafely(context, NOTIFICATION_ID, builder.build())
+    }
+
+    fun sendAnnouncementNotification(
+        context: Context,
+        announcementId: String,
+        title: String,
+        message: String,
+        type: String
+    ) {
+        createNotificationChannel(context)
+
+        val intent = Intent(context, MainActivity::class.java).apply {
+            flags = Intent.FLAG_ACTIVITY_SINGLE_TOP or Intent.FLAG_ACTIVITY_CLEAR_TOP
+            putExtra(EXTRA_ANNOUNCEMENT_ID, announcementId)
+            putExtra(EXTRA_ANNOUNCEMENT_TYPE, type)
+        }
+
+        val requestCode = if (announcementId.isNotBlank()) announcementId.hashCode() else 2001
+        val pendingIntent = PendingIntent.getActivity(
+            context,
+            requestCode,
+            intent,
+            PendingIntent.FLAG_IMMUTABLE or PendingIntent.FLAG_UPDATE_CURRENT
+        )
+
+        val priority = if (type.equals("important", ignoreCase = true)) {
+            NotificationCompat.PRIORITY_HIGH
+        } else {
+            NotificationCompat.PRIORITY_DEFAULT
+        }
+
+        val builder = NotificationCompat.Builder(context, ANNOUNCEMENTS_CHANNEL_ID)
+            .setSmallIcon(R.drawable.ic_notification)
+            .setContentTitle(title)
+            .setContentText(message)
+            .setStyle(NotificationCompat.BigTextStyle().bigText(message))
+            .setPriority(priority)
+            .setContentIntent(pendingIntent)
+            .setAutoCancel(true)
+
+        val notificationId = if (announcementId.isNotBlank()) announcementId.hashCode() else 2001
+        notifySafely(context, notificationId, builder.build())
+    }
+
+    private fun notifySafely(
+        context: Context,
+        notificationId: Int,
+        notification: android.app.Notification
+    ) {
         try {
             val notificationManager = NotificationManagerCompat.from(context)
+            if (!notificationManager.areNotificationsEnabled()) return
             if (Build.VERSION.SDK_INT < Build.VERSION_CODES.TIRAMISU ||
                 context.checkSelfPermission(android.Manifest.permission.POST_NOTIFICATIONS) == android.content.pm.PackageManager.PERMISSION_GRANTED
             ) {
-                notificationManager.notify(NOTIFICATION_ID, builder.build())
+                notificationManager.notify(notificationId, notification)
             }
         } catch (_: Exception) {
         }
