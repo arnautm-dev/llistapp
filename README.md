@@ -2,8 +2,6 @@
 
 Aplicació Android nativa desenvolupada amb **Kotlin**, **Jetpack Compose (Material 3)** i **Firebase** per gestionar múltiples llistes de la compra compartides en temps real.
 
-> **Nota sobre la versió:** aquest repositori correspon a la iteració **LlistApp v5**. Al fitxer [`app/build.gradle.kts`](app/build.gradle.kts) i a la pantalla de compte ([`AccountScreen.kt`](app/src/main/java/com/arnautmdev/llistapp/ui/screens/AccountScreen.kt)), la versió de compilació continua declarada com a `1.0` (`versionCode = 1`, `versionName = "1.0"`) / `"1.0.0"`.
-
 ---
 
 ## Índex de continguts
@@ -28,7 +26,7 @@ Aplicació Android nativa desenvolupada amb **Kotlin**, **Jetpack Compose (Mater
 ## Presentació
 
 - **Nom:** LlistApp
-- **Versió documental:** v5 (`versionName = "1.0"`, `versionCode = 1` a Gradle)
+- **Versió documental:** v5 (`versionName = "5.2.1"`, `versionCode = 5` a Gradle)
 - **Plataforma:** Android (`minSdk = 26`, `targetSdk = 35`, `compileSdk = 35`)
 - **Paquet:** `com.arnautmdev.llistapp`
 

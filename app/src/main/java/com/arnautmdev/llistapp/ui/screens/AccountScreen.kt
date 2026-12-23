@@ -378,7 +378,7 @@ fun AccountScreen(
                             color = MaterialTheme.colorScheme.onSurface
                         )
                         Text(
-                            text = "1.0.0",
+                            text = "5.2.1",
                             style = MaterialTheme.typography.bodyMedium,
                             color = MaterialTheme.colorScheme.onSurfaceVariant
                         )
