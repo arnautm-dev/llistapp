@@ -1,6 +1,8 @@
 package com.arnautmdev.llistapp.ui.screens
 
+import android.app.Activity
 import android.content.Context
+import android.content.ContextWrapper
 import androidx.compose.foundation.background
 import androidx.compose.foundation.layout.Arrangement
 import androidx.compose.foundation.layout.Column
@@ -34,6 +36,7 @@ import androidx.compose.ui.text.font.FontWeight
 import androidx.compose.ui.text.style.TextAlign
 import androidx.compose.ui.unit.dp
 import androidx.compose.ui.unit.sp
+import com.arnautmdev.llistapp.LocalHostActivity
 import com.arnautmdev.llistapp.R
 import com.arnautmdev.llistapp.ui.viewmodel.AuthUiState
 import com.arnautmdev.llistapp.ui.viewmodel.AuthViewModel
@@ -46,6 +49,8 @@ fun AuthScreen(
 ) {
     val uiState by authViewModel.uiState.collectAsState()
     val context = LocalContext.current
+    val hostActivity = LocalHostActivity.current
+    val activity = remember(context, hostActivity) { hostActivity ?: context.findActivity() }
     val snackbarHostState = remember { SnackbarHostState() }
 
     LaunchedEffect(uiState) {
@@ -103,7 +108,10 @@ fun AuthScreen(
         } else {
             Button(
                 onClick = {
-                    authViewModel.signInWithGoogle(context, webClientId)
+                    val targetActivity = activity
+                    if (targetActivity != null) {
+                        authViewModel.signInWithGoogle(targetActivity, webClientId)
+                    }
                 },
                 modifier = Modifier
                     .fillMaxWidth()
@@ -124,4 +132,10 @@ fun AuthScreen(
         Spacer(modifier = Modifier.height(24.dp))
         SnackbarHost(hostState = snackbarHostState)
     }
+}
+
+private tailrec fun Context.findActivity(): Activity? = when (this) {
+    is Activity -> this
+    is ContextWrapper -> baseContext.findActivity()
+    else -> null
 }

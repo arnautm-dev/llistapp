@@ -1,6 +1,7 @@
 package com.arnautmdev.llistapp
 
 import android.Manifest
+import android.app.Activity
 import android.content.Intent
 import android.content.pm.PackageManager
 import android.os.Build
@@ -16,6 +17,7 @@ import androidx.compose.runtime.collectAsState
 import androidx.compose.runtime.getValue
 import androidx.compose.runtime.mutableStateOf
 import androidx.compose.runtime.remember
+import androidx.compose.runtime.staticCompositionLocalOf
 import androidx.compose.ui.platform.LocalContext
 import androidx.core.content.ContextCompat
 import androidx.lifecycle.lifecycleScope
@@ -59,19 +61,21 @@ class MainActivity : ComponentActivity() {
             val themeMode by settingsViewModel.themeMode.collectAsState()
             val deepLinkAnnouncementId by pendingAnnouncementId
 
-            LocalizedContextWrapper(languageCode = languageCode) {
-                LlistAppTheme(themeMode = themeMode) {
-                    val navController = rememberNavController()
-                    AppNavHost(
-                        navController = navController,
-                        authViewModel = authViewModel,
-                        listViewModel = listViewModel,
-                        settingsViewModel = settingsViewModel,
-                        announcementViewModel = announcementViewModel,
-                        pendingAnnouncementId = deepLinkAnnouncementId,
-                        onAnnouncementDeepLinkConsumed = { pendingAnnouncementId.value = null },
-                        webClientId = webClientId
-                    )
+            CompositionLocalProvider(LocalHostActivity provides this@MainActivity) {
+                LocalizedContextWrapper(languageCode = languageCode) {
+                    LlistAppTheme(themeMode = themeMode) {
+                        val navController = rememberNavController()
+                        AppNavHost(
+                            navController = navController,
+                            authViewModel = authViewModel,
+                            listViewModel = listViewModel,
+                            settingsViewModel = settingsViewModel,
+                            announcementViewModel = announcementViewModel,
+                            pendingAnnouncementId = deepLinkAnnouncementId,
+                            onAnnouncementDeepLinkConsumed = { pendingAnnouncementId.value = null },
+                            webClientId = webClientId
+                        )
+                    }
                 }
             }
         }
@@ -111,6 +115,8 @@ class MainActivity : ComponentActivity() {
         }
     }
 }
+
+val LocalHostActivity = staticCompositionLocalOf<Activity?> { null }
 
 @Composable
 fun LocalizedContextWrapper(

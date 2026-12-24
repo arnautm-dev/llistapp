@@ -1,6 +1,7 @@
 {
   "project_info": {
     "project_number": "407917033985",
+    "firebase_url": "https://llistapp-default-rtdb.europe-west1.firebasedatabase.app",
     "project_id": "llistapp",
     "storage_bucket": "llistapp.firebasestorage.app"
   },
@@ -19,6 +20,14 @@
           "android_info": {
             "package_name": "com.arnautmdev.llistapp",
             "certificate_hash": "81bdefe23ec6c97bc2361d6f021893ba1ef8e88c"
+          }
+        },
+        {
+          "client_id": "407917033985-ah5dguc9rs3t6kllaoa07g4co70uvou6.apps.googleusercontent.com",
+          "client_type": 1,
+          "android_info": {
+            "package_name": "com.arnautmdev.llistapp",
+            "certificate_hash": "1a229470df7d9f491d877c38709b947fd6e9d3c6"
           }
         },
         {
