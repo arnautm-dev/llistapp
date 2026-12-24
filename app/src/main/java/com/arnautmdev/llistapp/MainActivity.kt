@@ -11,6 +11,9 @@ import androidx.activity.compose.setContent
 import androidx.activity.enableEdgeToEdge
 import androidx.activity.result.contract.ActivityResultContracts
 import androidx.activity.viewModels
+import androidx.compose.foundation.layout.fillMaxSize
+import androidx.compose.material3.MaterialTheme
+import androidx.compose.material3.Surface
 import androidx.compose.runtime.Composable
 import androidx.compose.runtime.CompositionLocalProvider
 import androidx.compose.runtime.collectAsState
@@ -18,6 +21,7 @@ import androidx.compose.runtime.getValue
 import androidx.compose.runtime.mutableStateOf
 import androidx.compose.runtime.remember
 import androidx.compose.runtime.staticCompositionLocalOf
+import androidx.compose.ui.Modifier
 import androidx.compose.ui.platform.LocalContext
 import androidx.core.content.ContextCompat
 import androidx.lifecycle.lifecycleScope
@@ -64,17 +68,22 @@ class MainActivity : ComponentActivity() {
             CompositionLocalProvider(LocalHostActivity provides this@MainActivity) {
                 LocalizedContextWrapper(languageCode = languageCode) {
                     LlistAppTheme(themeMode = themeMode) {
-                        val navController = rememberNavController()
-                        AppNavHost(
-                            navController = navController,
-                            authViewModel = authViewModel,
-                            listViewModel = listViewModel,
-                            settingsViewModel = settingsViewModel,
-                            announcementViewModel = announcementViewModel,
-                            pendingAnnouncementId = deepLinkAnnouncementId,
-                            onAnnouncementDeepLinkConsumed = { pendingAnnouncementId.value = null },
-                            webClientId = webClientId
-                        )
+                        Surface(
+                            modifier = Modifier.fillMaxSize(),
+                            color = MaterialTheme.colorScheme.background
+                        ) {
+                            val navController = rememberNavController()
+                            AppNavHost(
+                                navController = navController,
+                                authViewModel = authViewModel,
+                                listViewModel = listViewModel,
+                                settingsViewModel = settingsViewModel,
+                                announcementViewModel = announcementViewModel,
+                                pendingAnnouncementId = deepLinkAnnouncementId,
+                                onAnnouncementDeepLinkConsumed = { pendingAnnouncementId.value = null },
+                                webClientId = webClientId
+                            )
+                        }
                     }
                 }
             }
